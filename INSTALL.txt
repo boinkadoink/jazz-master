@@ -1,0 +1,26 @@
+JAZZ MASTER — offline iPhone app
+================================
+
+This folder is the whole app. Once it's on your iPhone's Home Screen it runs
+full screen with its own icon and works with no internet.
+
+1. Put the folder online (one time, free)
+   - Go to https://app.netlify.com/drop on a computer.
+   - Drag this whole "Jazz Master" folder onto the page. Sign in or create a free account if asked.
+   - Netlify gives you a link like https://something.netlify.app.
+
+2. Install it on the iPhone
+   - Open that link in Safari (it must be Safari).
+   - Wait a few seconds so the app can save itself on the phone.
+   - Tap Share, then "Add to Home Screen", then Add.
+
+3. Use it
+   - Open Jazz Master from the Home Screen. From now on it works in airplane mode too.
+
+Updating later: drag the new folder onto the same Netlify site ("Deploys" tab).
+The app picks up the new version the next time you open it with internet.
+
+Credits
+- Piano samples: Salamander Grand Piano by Alexander Holm, CC BY 3.0
+  (https://creativecommons.org/licenses/by/3.0/), converted to MP3 and trimmed.
+- Fonts: Source Serif 4 and Noto Music, SIL Open Font License (fonts/OFL.txt).

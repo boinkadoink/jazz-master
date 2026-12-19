@@ -1,0 +1,429 @@
+@charset "UTF-8";
+html body main#app .jmkb .kbsh{display:none}
+/* voicing card: no "VOICING" engraving — the voicing name takes its place, ROOTLESS sits under it */
+html body main .c-voicing > .cap > span{display:none!important}
+html body:not(.jmsimple) main .c-voicing > .cap{display:none!important}
+html body:not(.jmsimple) main .c-voicing .jmrl{left:0!important;right:0!important;top:41px!important;transform:none!important;text-align:center!important}
+html body.jmsimple main .c-voicing > .cap::after{content:'Notes';font:600 10.5px/13px system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:1.26px;text-transform:uppercase;color:color(srgb .508 .508 .508)}
+html body #sett .sht .rs.jrtop{position:absolute!important;left:auto!important;right:16px!important;top:4px!important;bottom:auto!important;width:36px!important;height:36px!important;margin:0!important;transform:none!important}
+html body #sett .sht .rs.jrtop svg{width:24px!important;height:24px!important}html body #sett .sht .rs.jrtop{display:flex;align-items:center;justify-content:center;padding:0!important;background:none!important;border:0!important}
+/* preset sheets use the whole screen height */
+html body[data-sopen=key] #sett .shb > #p3:not([hidden]){box-sizing:border-box;min-height:calc(100% - 8px);display:flex;flex-direction:column}
+html body[data-sopen=key] #sett .shb > #p3 > *{margin-top:0!important;margin-bottom:0!important}
+
+html body[data-sopen=prog] #sett #jmprog{flex:1;display:flex!important;flex-direction:column;margin-bottom:8px!important}
+
+html body[data-sopen=mode] #sett .shb > #pm{box-sizing:border-box;display:flex!important;flex-direction:column}
+
+html body[data-sopen=chord] #sett .shb > #p1:not([hidden]){box-sizing:border-box;min-height:calc(100% - 8px);display:flex;flex-direction:column}
+html body[data-sopen=chord] #sett .shb > #p1 > #tower:not(.jmgone){flex:1}
+html body[data-sopen=mode] #sett #pm .pmrp{flex-direction:column}
+html body[data-sopen=mode] #sett #pm .pmrp > .pmrr{align-items:center}
+html body[data-sopen=chord].jmsimple #sett .shb > #p1:not([hidden]){justify-content:space-evenly}
+html body[data-sopen=chord] #sett .shb > #p1 > *{flex-shrink:0}
+html body[data-sopen=chord].jmsimple #sett .shb > #p1 > *{margin-top:0!important;margin-bottom:0!important}
+html body[data-sopen=mode] #sett #pm .pmrl{font-size:12.5px!important}
+/* the bottom keyboard is exactly the same height in both views */
+
+
+html body main#app > .c-kbd .jmkb{top:7px!important;bottom:7px!important}
+html body:is(.jmsimple,:not(.jmsimple)) main#app{padding-top:4px!important;padding-bottom:4px!important}
+/* while a card morphs, its body is drawn by the stretching ghost behind it */
+html body main#app > .card.jmmorph{background:transparent!important;box-shadow:none!important}
+/* top bar: piano icon, drums and bass moved into the voicing card */
+html body main .c-top .jmpiano.jmgonepb{display:none!important}
+html body main .c-voicing .jmspk{all:unset;position:absolute;left:var(--jspx,40px);top:var(--jspy,50%);transform:translate(-50%,-50%);width:25px;height:25px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;color:color-mix(in srgb,var(--ink) 45%,var(--bg));-webkit-tap-highlight-color:transparent}
+html body main .c-voicing .jmspk svg{width:21px;height:21px}
+html body main .c-voicing .jmspk[aria-pressed=true]{color:var(--ac)}
+html body main .c-voicing .jmspk[aria-pressed=true] .mx,html body main .c-voicing .jmspk[aria-pressed=false] .w1,html body main .c-voicing .jmspk[aria-pressed=false] .w2{display:none}
+html body main .c-voicing .jtr.jtrv{position:absolute!important;right:8px!important;top:38px!important;left:auto!important;display:flex!important;flex-direction:column;gap:6px;z-index:3;width:auto!important;height:auto!important;transform:none!important}
+html body main .c-voicing .jtr.jtrv .jlb{width:25px!important;height:25px!important;min-width:0!important;padding:0!important;margin:0!important;display:flex!important;align-items:center;justify-content:center}
+
+html body.hnotes main .c-voicing .jmspk{display:none!important}
+/* same size power buttons and 7/3 as the other cards */
+html body main#app .c-voicing > .ic.pw,html body main#app > .c-kbd > .jmkpw{width:25px!important;height:25px!important;padding:0!important}
+html body main#app .c-voicing > .ic.pw svg,html body main#app > .c-kbd > .jmkpw svg{width:20px!important;height:20px!important}
+
+
+html body main .c-top{position:relative}
+html body main .c-top > .cap.jmabout{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;margin:0!important}
+html body main#app .c-voicing > .ic.pw{z-index:4!important;position:absolute}
+
+/* colour palette */
+html body main .c-top .jmpalb{all:unset;position:absolute;top:50%;transform:translateY(-50%);width:25px;height:25px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent}
+html body main .c-top .jmpalb svg{width:22px;height:22px}
+html body main .c-top .jmpalb.open{color:var(--ac)}
+#jmpal{position:absolute;z-index:3000;display:grid;border-radius:18px;background:#1d1d1d;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
+#jmpal[hidden]{display:none}
+#jmpal .jmsw{all:unset;display:block;border-radius:50%;background:var(--c);cursor:pointer;box-shadow:inset 0 -3px 6px rgba(0,0,0,.25);transition:transform .15s}
+#jmpal .jmsw.on{box-shadow:0 0 0 2px #1d1d1d,0 0 0 4px #fff}
+#jmpal .jmsw:active{transform:scale(.9)}
+/* second colour of the lit-key gradient: a neighbour hue of the accent */
+:root{--ac2:color-mix(in srgb,#4cb8ff 75%,var(--ac))}
+@supports (color:oklch(from red l c h)){:root{--ac2:oklch(from var(--ac) l c calc(h + 38))}}
+/* top bar right: colour · mixer · reset */
+html body main .c-top .jmpalb{right:74px!important}
+html body main .c-top .jmtb{all:unset;position:absolute;top:50%;transform:translateY(-50%);width:25px;height:25px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent}
+html body main .c-top .jmtb svg{width:21px;height:21px}
+html body main .c-top .jmmixb{right:42px}
+html body main .c-top .jmrstb{right:11px}
+html body main .c-top .jmtb:active{color:var(--ac)}
+/* mixer page */
+#jmmix{position:fixed;inset:0;z-index:2500;background:#121212;display:flex;flex-direction:column;padding:10px 12px calc(10px + var(--sab,0px));box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+body.frame #jmmix{position:absolute;padding-top:62px;padding-bottom:40px}
+#jmmix.in{opacity:1;transform:none}
+#jmmix[hidden]{display:none}
+#jmmix .mxh{position:relative;height:40px;display:flex;align-items:center;justify-content:center;flex:none}
+#jmmix .mxh b{color:#8e8e8e}
+#jmmix .mxb{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:10px;min-height:0}
+#jmmix .mxc{background:#1d1d1d;border-radius:18px;display:flex;flex-direction:column}
+#jmmix .mxt{display:flex;align-items:center;gap:10px}
+#jmmix .mxt > svg{width:22px;height:22px;color:var(--ac)}
+#jmmix .mxt span{flex:1;text-transform:uppercase}
+#jmmix .mxp{all:unset;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ac) 18%,#1d1d1d);color:var(--ac);cursor:pointer}
+#jmmix .mxp svg{width:16px;height:16px}
+#jmmix .mxs{display:flex;flex-wrap:wrap}
+#jmmix .mxs button{all:unset;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+#jmmix .mxs button.on{background:var(--ac);font-weight:600}
+#jmmix .mxv{display:flex;align-items:center;gap:10px;color:#8e8e8e}
+#jmmix .mxv svg{width:18px;height:18px;flex:none}
+#jmmix .mxv i{font-style:normal;width:28px;text-align:right;font-variant-numeric:tabular-nums}
+#jmmix input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ac) var(--p,80%),#333 var(--p,80%));outline:none;margin:0}
+#jmmix input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.6);cursor:pointer}
+#jmmix input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff}
+/* reset confirm */
+#jmrst{position:fixed;inset:0;z-index:2600;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+body.frame #jmrst{position:absolute}
+#jmrst[hidden]{display:none}
+#jmrst .rb{background:#1d1d1d;border-radius:18px;padding:18px;max-width:300px;font-family:system-ui,-apple-system,sans-serif;color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#jmrst b{font-size:16px}
+#jmrst p{font-size:13.5px;line-height:1.4;color:#a9a9a9;margin:8px 0 16px}
+#jmrst .ra{display:flex;gap:8px;justify-content:flex-end}
+#jmrst .ra button{all:unset;padding:9px 16px;border-radius:999px;font:600 14px/1 system-ui,-apple-system,sans-serif;cursor:pointer;background:#2a2a2a;color:#ddd}
+#jmrst .ra .ro{background:#e5484d;color:#fff}
+html body.jmsimple main .c-voicing .jmspk{left:50%!important;top:46px!important}
+html body.jmsimple main#app .c-chord > .ic.pw,html body.jmsimple main#app .c-chord > .ic.st{width:25px!important;height:25px!important;margin:0!important}html body.jmsimple main#app .c-chord > .ic.pw svg,html body.jmsimple main#app .c-chord > .ic.st svg{width:20px!important;height:20px!important}
+html body.jmsimple main#app .c-chord > .ic.pw{translate:-4px -3px}html body.jmsimple main#app .c-chord > .ic.st{translate:-2px -3px}
+/* ---------- life ---------- */
+/* 1. every button presses in slightly and springs back */
+html body :is(main#app .ic,main#app .jm73,main#app .jlb,main#app .jmspk,main#app .jmtb,main#app .jmpalb,main#app .jmkpw,main#app .jmview,#sett .rs,#sett .shc,#sett .jmx,#jmmix button,#jmrst button,#jmpal .jmsw,#infoov .ioc){transition:scale .16s cubic-bezier(.3,1.4,.5,1)}
+html body :is(main#app .ic,main#app .jm73,main#app .jlb,main#app .jmspk,main#app .jmtb,main#app .jmpalb,main#app .jmkpw,main#app .jmview,#sett .rs,#sett .shc,#sett .jmx,#jmmix button,#jmrst button,#jmpal .jmsw,#infoov .ioc):active{scale:.86;transition-duration:.06s}
+html body #jmmix .mxs button:active,html body #jmrst .ra button:active{scale:.94}
+#jmmix{transform:none!important;transition:none!important;opacity:1!important}
+/* 10. lit keys fade in and out */
+.jmkb .kfade{pointer-events:none}
+.jmkb .kfade.in{animation:jmkin .2s ease-out both}
+.jmkb .kfade.out{animation:jmkout .26s ease-out both}
+@keyframes jmkin{from{opacity:0}to{opacity:1}}
+@keyframes jmkout{from{opacity:1}to{opacity:0}}
+/* 11. selections spring into place */
+html body main#app > .c-top .jmvsw .jmvk{transition:transform .34s cubic-bezier(.34,1.5,.55,1)!important}
+#pm .pms.on,#pm .pmrr.on .pmrl,#pm .pmrl.on{animation:jmpop .32s cubic-bezier(.34,1.5,.55,1)}
+@keyframes jmpop{0%{scale:.9}100%{scale:1}}
+@media (prefers-reduced-motion:reduce){html body *{transition-duration:0s!important;animation:none!important}}
+main#app > .card.jmxf *{animation:none!important;transition:none!important}
+/* palette: a full-width panel over rows 2–3 */
+#jmpal{box-sizing:border-box;grid-template-columns:repeat(8,1fr)!important;gap:9px 8px!important;padding:12px 14px!important;justify-items:center}
+#jmpal .jmsw{width:32px!important;height:32px!important}
+/* reset dialog */
+/* voicing card off: drums and bass go with it */
+html body.hnotes main .c-voicing .jtr.jtrv{display:none!important}
+/* simple view: lighter, smaller function labels */
+html body.jmsimple main #svg .vtl{font:500 8.4px system-ui,-apple-system,'Segoe UI',sans-serif!important;letter-spacing:.5px!important;paint-order:normal!important;stroke:none!important;filter:none!important;text-shadow:none!important}
+html body.jmsimple main #svg .vtbg{stroke-width:.7!important}
+/* info pages (Lessons, About): modern centred title, plain X on the left */
+#infoov .iot{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;min-height:44px}
+#infoov .iot b{font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase;color:#8e8e8e!important;text-align:center;margin:0 auto!important}
+#infoov .iot .ioc{position:absolute!important;left:4px!important;right:auto!important;top:50%!important;transform:translateY(-50%)!important;width:36px!important;height:36px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#fff!important;font-size:0!important;display:flex!important;align-items:center;justify-content:center;padding:0!important}
+#infoov .iot .ioc::before{content:'';width:22px;height:22px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat}
+#infoov.jmlesov dt,#infoov.jmlesov h3,#infoov .iob{font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important}
+/* bottom keyboard: shorter, modern proportions, centred in the card */
+html body:is(.jmsimple,:not(.jmsimple)) main#app > .c-kbd .jmkb.jmkb{left:40px!important;right:40px!important;top:50%!important;bottom:auto!important;height:auto!important;aspect-ratio:14/3.15;max-height:calc(100% - 14px);translate:0 -50%;border-radius:4px}
+html body main#app > .c-kbd .jmkb svg{width:100%;height:100%;display:block}
+/* tempo card: three values on fixed spots, closer together, in the 7/3 number font */
+html body main#app .card.c-time #kdt .trow1{display:block!important;position:absolute!important;inset:0!important;gap:0!important}
+html body main#app .card.c-time #kdt :is(.tbpm,.tsig,.tsec){position:absolute!important;translate:-50% -50%!important;transform:none!important;margin:0!important;padding:2px 5px!important;font-family:'JMNum',system-ui,-apple-system,sans-serif!important;font-size:18px!important;line-height:22px!important;font-weight:600!important;letter-spacing:.02em;text-align:center;white-space:nowrap}
+html body main#app .card.c-time #kdt .tbpm{left:31%!important}
+html body main#app .card.c-time #kdt .tsec{left:50%!important}
+html body main#app .card.c-time #kdt .tsig{left:70%!important}
+/* progression tab: Modes-style list */
+html body #sett #jmprog .pgg{display:flex!important;flex-direction:column!important;gap:0!important;padding:0!important;align-content:stretch!important}
+html body #sett #jmprog .pgg > .pgo{flex:1 1 0;min-height:22px;display:grid!important;grid-template-columns:44% 1fr;align-items:center;justify-items:start;text-align:left;width:auto!important;height:auto!important;margin:0!important;padding:0 10px!important;border-radius:10px!important;background:transparent!important;color:#f1f1f1!important;font:500 12px/1.1 system-ui,-apple-system,"Segoe UI",sans-serif!important;box-shadow:none!important}
+
+
+
+
+
+
+
+
+
+/* mixer: the Modes look — thin caps */
+#jmmix .mxh b{font:500 13px/1 system-ui,-apple-system,sans-serif!important;letter-spacing:.16em!important}
+#jmmix .mxc{gap:10px;padding:12px 14px}
+#jmmix .mxt span{font:500 11.5px/1 system-ui,-apple-system,sans-serif!important;letter-spacing:.12em!important;color:#f1f1f1!important}
+#jmmix .mxs{gap:4px}
+#jmmix .mxs button{font:500 10px/1 system-ui,-apple-system,sans-serif!important;letter-spacing:.1em;text-transform:uppercase;padding:8px 11px!important;background:transparent!important;color:#9a9a9a!important;box-shadow:inset 0 0 0 1px rgba(241,241,241,.14)}
+#jmmix .mxs button.on{background:color-mix(in srgb,var(--ac) 16%,transparent)!important;color:var(--ac)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 55%,transparent)}
+#jmmix .mxv i{font:500 11px/1 system-ui,-apple-system,sans-serif!important;color:#8e8e8e!important;letter-spacing:.04em}
+
+
+
+/* keys tab: circle of fifths title centred */
+html body #sett #p3 > .gh.gr{position:relative!important;display:flex!important;justify-content:center!important;align-items:center!important}
+html body #sett #p3 > .gh.gr .kwt{text-align:center;margin:0 auto}
+/* spelling card */
+/* chords tab: staff card no longer stretches (voicing types sit on top, force chord at the bottom) */
+
+html body[data-sopen=chord] #sett .shb > #p1:not([hidden]){justify-content:space-between}
+/* voicing types on top: title centred like the others, X on the left */
+
+
+html body #sett #vmx > .vmhd{display:flex!important;justify-content:center!important;min-height:36px;align-items:center}
+
+
+
+
+@media (max-height:720px){
+ 
+ 
+ 
+ 
+ 
+ html body[data-sopen=chord] #sett #rtc{padding-top:6px!important;padding-bottom:6px!important}
+}
+@media (max-height:720px){
+ 
+ 
+ html body[data-sopen=chord] #sett #p1 #vmx .vmg :is(button,.vmi){font-size:13.5px!important;padding-top:1px!important;padding-bottom:1px!important;min-height:0!important}
+ html body[data-sopen=chord] #sett #p1 > *{margin-top:4px!important}
+ html body[data-sopen=chord] #sett #rtc .rtg{gap:4px!important}
+ html body[data-sopen=chord] #sett #rtc .rtg button{height:24px!important;min-height:0!important}
+}
+/* lessons: rows, root groups that open and close */
+html body #infoov.jmlesov .iob{padding-bottom:30px}
+html body #infoov.jmlesov .iob .jmrow{display:flex;align-items:center;position:relative;margin:5px 44px 5px 0;padding:11px 10px 11px 14px;gap:8px;border-radius:12px;background:color-mix(in srgb,var(--ink) 6%,transparent);cursor:pointer}
+html body #infoov.jmlesov .iob .jmrow:active{background:color-mix(in srgb,var(--ac) 22%,transparent)}
+html body #infoov.jmlesov .iob .jmrow .jmrt{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;text-transform:uppercase;letter-spacing:.05em;font:500 13px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif}
+html body #infoov.jmlesov .iob .jmrow .jmrt > b{color:var(--ac);font-weight:600;margin-right:8px;font-variant-numeric:tabular-nums}
+html body #infoov.jmlesov .iob .jmrow .jmrtx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+html body #infoov.jmlesov .iob .jmrow .jmsub{font-style:normal;font-size:9.5px;letter-spacing:.1em;color:#8e8e8e}
+html body #infoov.jmlesov .iob .jmrow .nc{text-transform:none}
+html body #infoov.jmlesov .iob .jmrow .jmchev{color:color-mix(in srgb,var(--ink) 40%,transparent);font-size:20px;line-height:1}
+html body #infoov.jmlesov .iob .jmrow .jmck{position:absolute;right:-36px;top:50%;transform:translateY(-50%);border-radius:7px;border:1.6px solid color-mix(in srgb,var(--ink) 35%,transparent);background:none;padding:0;cursor:pointer}
+html body #infoov.jmlesov .iob .jmrow .jmck[aria-checked=true]{background:var(--ac);border-color:var(--ac)}
+html body #infoov.jmlesov .iob .jmrow .jmck[aria-checked=true]::after{content:'';position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid #121212;border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
+
+html body #infoov.jmlesov .jmgrp{margin:6px 0}
+html body #infoov.jmlesov .jmgh{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;padding:11px 14px;border-radius:12px;cursor:pointer;background:color-mix(in srgb,var(--ink) 9%,transparent);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+html body #infoov.jmlesov .jmgn{font:600 17px/1 system-ui,-apple-system,sans-serif;color:#fff}
+html body #infoov.jmlesov .jmgs{flex:1;font:500 10px/1 system-ui,-apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8e8e8e}
+html body #infoov.jmlesov .jmgc{font:500 11px/1 system-ui,-apple-system,sans-serif;color:#8e8e8e;font-variant-numeric:tabular-nums}
+html body #infoov.jmlesov .jmgv{font-size:20px;line-height:1;color:#8e8e8e;transition:rotate .25s cubic-bezier(.34,1.4,.55,1)}
+html body #infoov.jmlesov .jmgrp.open .jmgv{rotate:90deg}
+html body #infoov.jmlesov .jmgb{display:none;padding:2px 0 4px 10px}
+html body #infoov.jmlesov .jmgrp.open .jmgb{display:block}
+@keyframes jmgin{from{opacity:0;translate:0 -6px}to{opacity:1;translate:0 0}}
+html body #infoov.jmlesov .iob .jmrow .jmck{width:24px!important;height:24px!important;min-width:0!important;max-width:24px!important;margin:0!important;box-shadow:none!important;font-size:0!important}
+html body #infoov.jmlesov .iob .jmrow .jmchev{border:0!important;background:none!important;width:auto!important;padding:0!important}
+/* piano-sound speaker: right side of the bottom keyboard card, both views */
+html body:is(.jmsimple,:not(.jmsimple)) main#app > .c-kbd > .jmspk{position:absolute!important;left:auto!important;right:8px!important;top:50%!important;transform:translateY(-50%)!important;display:flex!important;z-index:3}
+html body main#app > .c-kbd > .jmspk{all:unset;position:absolute!important;right:8px!important;top:50%!important;transform:translateY(-50%)!important;width:25px!important;height:25px!important;display:flex!important;align-items:center;justify-content:center;cursor:pointer;z-index:3;color:color-mix(in srgb,var(--ink) 45%,var(--bg));-webkit-tap-highlight-color:transparent;background:none!important}
+html body main#app > .c-kbd > .jmspk svg{width:21px!important;height:21px!important;display:block!important}
+html body main#app > .c-kbd > .jmspk[aria-pressed=true]{color:var(--ac)}
+html body main#app > .c-kbd > .jmspk[aria-pressed=true] .mx,html body main#app > .c-kbd > .jmspk[aria-pressed=false] .w1,html body main#app > .c-kbd > .jmspk[aria-pressed=false] .w2{display:none}
+html body main#app > .c-kbd > .jmspk:active{scale:.86}
+/* mixer: a drop-down panel like the palette, covering from the 2nd row down */
+html body #jmmix{position:absolute!important;right:auto!important;bottom:auto!important;box-sizing:border-box;z-index:3000;padding:8px 10px 10px!important;border-radius:18px;background:#1d1d1d!important;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);display:flex;flex-direction:column;opacity:1;transform:none}
+html body.frame #jmmix{padding:8px 10px 10px!important}
+html body #jmmix .mxh{height:26px!important;flex:none}
+html body #jmmix .mxb{gap:8px!important;justify-content:space-between!important}
+html body #jmmix .mxc{background:#262626!important;padding:10px 12px!important;gap:9px!important;border-radius:14px}
+html body main .c-top .jmmixb.open{color:var(--ac)}
+html body #jmmix .mxc{flex:1 1 0;justify-content:center}
+/* enharmonic flip on the Force chord card */
+html body #sett #rtc .rth{position:relative!important}
+html body #sett #rtc .rth .jmenh{all:unset;position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(241,241,241,.16);overflow:hidden;cursor:pointer}
+html body #sett #rtc .rth .jmenh span{width:22px;height:24px;display:flex;align-items:center;justify-content:center;font:500 15px/1 system-ui,-apple-system,sans-serif;color:#8e8e8e}
+html body #sett #rtc .rth .jmenh:not(.sharp) .f,html body #sett #rtc .rth .jmenh.sharp .s{background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)}
+/* double accidentals toggle: notes card, bottom right, Detailed view only */
+html body main#app > .c-voicing > .jmdbl{all:unset;position:absolute;z-index:4;box-sizing:border-box;display:flex;align-items:center;justify-content:center;cursor:pointer;font:500 13px/1 system-ui,-apple-system,sans-serif;letter-spacing:-.05em}
+
+html body.jmsimple main#app > .c-voicing > .jmdbl,html body.hnotes main#app > .c-voicing > .jmdbl{display:none!important}
+html body main#app > .c-voicing > .jmdbl span{font-size:16px;line-height:1;margin-right:.12em}
+/* double accidentals: same look as the other icons in the card (plain, white off / accent on), ♭♭ over × like 7/3 */
+html body main#app > .c-voicing > .jmdbl{min-width:0!important;padding:0!important;right:10px!important;bottom:10px!important;flex-direction:column;gap:0;color:var(--ink)!important}
+html body main#app > .c-voicing > .jmdbl[aria-pressed=true]{color:var(--ac)!important}
+html body main#app > .c-voicing > .jmdbl span{margin:0!important;letter-spacing:-.14em!important;font-weight:600}
+html body main#app > .c-voicing > .jmdbl .a{font-size:13px!important;line-height:11px!important;padding-right:.14em}
+html body main#app > .c-voicing > .jmdbl .b{font-size:15px!important;line-height:11px!important;letter-spacing:0!important}
+/* keys tab: no reset button; circle of fifths centred on the page */
+html body[data-sopen=key] #sett .sht .rs.jrtop{display:none!important}
+html body[data-sopen=key] #sett .shb > #p3:not([hidden]){justify-content:center!important;gap:16px}
+html body[data-sopen=key] #sett #p3 > #kw{align-self:center}
+/* modes tab: compact list, card centred on the page */
+html body[data-sopen=mode] #sett .shb > #pm{min-height:0!important;flex:none!important;margin-top:auto!important;margin-bottom:auto!important}
+html body[data-sopen=mode] #sett .shb:has(> #pm){display:flex!important;flex-direction:column!important}
+html body[data-sopen=mode] #sett #pm .pmrp{flex:none!important}
+html body[data-sopen=mode] #sett #pm .pmrp > .pmrr{flex:none!important;min-height:30px!important}
+html body #infoov.jmlesov .jmgno{font:600 12px/1 system-ui,-apple-system,sans-serif;color:var(--ac);min-width:30px;font-variant-numeric:tabular-nums}
+html body #infoov.jmlesov .jmgn{min-width:34px}
+html body #infoov.jmlesov .jmlen{all:unset;display:flex;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(241,241,241,.16);overflow:hidden;cursor:pointer;flex:none}
+html body #infoov.jmlesov .jmlen span{width:20px;height:22px;display:flex;align-items:center;justify-content:center;font:500 14px/1 system-ui,-apple-system,sans-serif;color:#8e8e8e}
+html body #infoov.jmlesov .jmlen:not(.sharp) .f,html body #infoov.jmlesov .jmlen.sharp .s{background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)}
+/* tempo card: numbers in the 7/3 line style, everything centred on the card's middle */
+html body main#app .card.c-time :is(.tbpm,.tsig,.tsec){display:flex!important;align-items:center;justify-content:center;line-height:0!important;padding:3px 4px!important}
+html body main#app .card.c-time svg.jnum{display:block;overflow:visible}
+html body main#app .card.c-time svg.jnum path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+html body main#app .card.c-time svg.jnum .v{stroke:currentColor}
+html body main#app .card.c-time svg.jnum .u{stroke:#000;opacity:0}
+html body main#app .card.c-time.tmon :is(.tbpm,.tsig) svg.jnum .u,html body main#app .card.c-time:not(.tmon) .tsec svg.jnum .u{opacity:.9}
+html body main#app .card.c-time > .ic.tps{top:50%!important;translate:0 -50%!important;margin-top:-2px!important}
+html body main#app .card.c-time #kdt :is(.tbpm,.tsig,.tsec){top:calc(50% - 2px)!important}
+/* double-accidental button: soft shadow backdrop */
+html body main#app > .c-voicing > .jmdbl{width:28px!important;height:30px!important;border-radius:9px!important;background:radial-gradient(circle at 50% 45%,rgba(18,18,18,.92) 0%,rgba(18,18,18,.75) 60%,rgba(18,18,18,.0) 100%)!important;box-shadow:0 0 10px 4px rgba(0,0,0,.45)!important}
+html body main#app .card.c-time svg.jnum path{vector-effect:non-scaling-stroke}
+html body main#app .card.c-time svg.jnum .v{stroke-width:1.75px}
+html body main#app .card.c-time svg.jnum .u{stroke-width:4px}
+html body main#app > .c-voicing > .jmdbl[aria-pressed=true]{background:none!important;box-shadow:none!important}
+/* picker numbers: same line digits */
+
+
+
+/* rainbow: every card gets its own accent, top to bottom through the spectrum (mode and keyboard share one: both are keys) */
+#jmpal .jmsw[data-c=rainbow]{background:conic-gradient(from 200deg,#ff4d4d,#ffb21e,#e8e23a,#2fd27a,#18c4c9,#3aa8ff,#a07bff,#ff3fc8,#ff4d4d)!important}
+html body.jmrainbow main#app > .card{--ac2:color-mix(in srgb,#4cb8ff 75%,var(--ac))}
+@supports (color:oklch(from red l c h)){html body.jmrainbow main#app > .card{--ac2:oklch(from var(--ac) l c calc(h + 38))}}
+html body.jmrainbow main#app > .c-top{--ac:#ff5c7a}
+html body.jmrainbow main#app > .c-play{--ac:#ff7657}
+html body.jmrainbow main#app > .c-time{--ac:#ffb21e}
+
+html body.jmrainbow main#app > .c-chord{--ac:#2fd27a}
+
+
+html body.jmrainbow main#app > .c-voicing{--ac:#3aa8ff}
+html body.jmrainbow main#app > .c-kbd{--ac:#a07bff}
+/* enharmonic switch: right after the Chord types title */
+html body #sett #xwh .jmenh{all:unset;position:static!important;transform:none!important;display:flex;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(241,241,241,.16);overflow:hidden;cursor:pointer}
+html body #sett #xwh .jmenh span{width:22px;height:24px;display:flex;align-items:center;justify-content:center;font:500 15px/1 system-ui,-apple-system,sans-serif;color:#8e8e8e}
+html body #sett #xwh .jmenh:not(.sharp) .f,html body #sett #xwh .jmenh.sharp .s{background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)}
+html body #infoov.jmlesov .jmgs{display:flex;align-items:center;gap:10px}
+html body #infoov.jmlesov .jmgrp.open .jmgb{animation:none!important;overflow:hidden}
+html body #infoov.jmlesov .iob .jmrow.rc{background:color-mix(in srgb,var(--ac) 13%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 35%,transparent)}
+html body #infoov.jmlesov .iob h3{text-align:center!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
+html body #infoov.jmlesov .iob h3{font:700 19px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.22em!important;text-transform:uppercase;margin:30px 0 14px!important;display:flex;align-items:center;gap:14px}
+html body #infoov.jmlesov .iob h3::before,html body #infoov.jmlesov .iob h3::after{content:'';flex:1}
+
+html body #infoov.jmlesov .iob h3:first-child{margin-top:14px!important}
+
+
+/* every folder: the grey label starts at the same spot; the ♭|♯ switch sits right after the note name */
+html body #infoov.jmlesov .jmgrp .jmgn{min-width:0!important;display:flex;align-items:center;gap:8px;line-height:1.2}
+html body #infoov.jmlesov .jmgrp .jmgno{flex:0 0 34px}
+html body #infoov.jmlesov .jmgrp .jmgn{flex:0 0 108px!important;width:108px!important}
+html body #infoov.jmlesov .jmgrp .jmgs{white-space:nowrap;flex:1 1 auto;min-width:0}
+html body #infoov.jmlesov .jmgh{gap:9px!important}
+html body #infoov.jmlesov .jmgrp .jmgn{justify-content:space-between;box-sizing:border-box}
+html body #infoov.jmlesov .jmgrp .jmgn{padding-right:20px}
+html body #infoov.jmlesov .iob h3::before{background:linear-gradient(90deg,transparent,rgba(241,241,241,.28))!important}
+html body #infoov.jmlesov .iob h3::after{background:linear-gradient(90deg,rgba(241,241,241,.28),transparent)!important}
+html body #infoov.jmlesov .jmup{width:40px;display:flex;justify-content:center}
+html body #infoov.jmlesov .jmup svg{width:17px;height:17px}
+html body #infoov.jmlesov .jmup{color:var(--ac)!important}
+/* level headings: plain grey side lines, a bit thicker; no lesson counts on the folders */
+html body #infoov.jmlesov .iob h3::before,html body #infoov.jmlesov .iob h3::after{border-radius:1px}
+html body #infoov.jmlesov .jmgc{display:none!important}
+/* level titles in grey */
+html body #infoov.jmlesov .iob h3{color:#9a9a9a!important}
+/* level titles: no side lines */
+html body #infoov.jmlesov .iob h3::before,html body #infoov.jmlesov .iob h3::after{background:none!important;height:0!important}
+/* Level 3: MAJ / MIN tag between the progression name and its engraving */
+html body #infoov.jmlesov .jmkt{flex:0 0 0;width:0;position:relative;align-self:stretch}
+html body #infoov.jmlesov .jmkt i{position:absolute;top:50%;transform:translateY(-50%);font:700 9px/1 system-ui,-apple-system,sans-serif;font-style:normal;letter-spacing:.08em;color:var(--ac)}
+html body #infoov.jmlesov .jmkt{margin-right:-9px}
+
+html body #infoov.jmlesov .jmkt i{width:24px;text-align:center;right:7px}
+/* lessons: the top bar stays put while the exercises scroll under it; reset on the right, level with the X */
+html body #infoov.jmlesov .iot{position:sticky!important;z-index:20;background:#121212}
+html body #infoov.jmlesov .iot .jmlrb{left:auto!important;right:4px!important}
+
+#jmlrst{position:fixed;inset:0;z-index:2600;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+body.frame #jmlrst{position:absolute}
+#jmlrst[hidden]{display:none}
+#jmlrst .rb{background:#1d1d1d;border-radius:18px;max-width:300px;font-family:system-ui,-apple-system,sans-serif;color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#jmlrst b{font-size:16px}
+#jmlrst p{font-size:13.5px;line-height:1.4;color:#a9a9a9;margin:8px 0 16px}
+#jmlrst .ra{display:flex;gap:8px}
+#jmlrst .ra button{all:unset;border-radius:999px;font:600 14px/1 system-ui,-apple-system,sans-serif;cursor:pointer;background:#2a2a2a;color:#ddd;transition:scale .16s cubic-bezier(.3,1.4,.5,1)}
+#jmlrst .ra .ro{background:#e5484d;color:#fff}
+#jmlrst .ra button:active{scale:.94}
+/* Level 3 folders: degree numerals in the accent colour, dashes stay white; tag + engraving nudged right */
+
+html body #infoov.jmlesov .jmgrp.l3 .jmgn{flex-basis:116px!important;width:116px!important}
+html body #infoov.jmlesov .iot .jmlrb{all:unset;position:absolute;right:4px;left:auto;width:40px;height:36px;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .16s cubic-bezier(.3,1.4,.5,1)}
+html body #infoov.jmlesov .iot .jmlrb:active{scale:.86;transition-duration:.06s}
+html body #infoov.jmlesov .iot .jmlrb svg{width:21px;height:21px}
+/* lessons bar: seal the top edge too, so nothing peeks above it while scrolling */
+html body #infoov.jmlesov .iot{top:-1px!important;margin-top:-1px}
+html body #infoov.jmlesov{overscroll-behavior-y:none}
+/* progression folders: names all white; dashes between degrees shorter and thinner */
+html body #infoov.jmlesov .jmgrp.l3 .jmgnt .rn{color:inherit}
+html body #infoov.jmlesov .jmgrp .jmgnt .dsh{display:inline-block;font-weight:300}
+html body #infoov.jmlesov .jmgrp .jmgnt .dsh{transform:scaleX(.8);margin:0 -.03em}
+/* progression folders: the named ones (not numerals) in caps, like the LESSONS title */
+html body #infoov.jmlesov .jmgrp.tx .jmgnt{text-transform:uppercase;font:600 12px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif!important;color:#fff}
+html body #infoov.jmlesov .jmgrp.tx .jmgnt{font-size:11.5px!important}
+html body #infoov.jmlesov .jmgrp.tx .jmgnt .rn{text-transform:none;letter-spacing:.02em;font-size:13px}
+html body #infoov.jmlesov .jmgrp.tx .jmgnt{letter-spacing:.06em}
+/* progression folder names: words in small caps, numerals keep their case */
+html body #infoov.jmlesov .jmgrp .jmgnt .tw{text-transform:uppercase;font:600 11.5px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em}
+html body #infoov.jmlesov .jmgrp .jmgnt .rn{text-transform:none}
+/* lessons: the chord functions used, under the voicing description */
+html body #infoov.jmlesov .jmrow .jmfn{display:block;font:500 11.5px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;font-style:normal;letter-spacing:.02em;text-transform:none;color:color-mix(in srgb,var(--ac) 80%,#fff);margin-top:3px}
+/* nested folders (key › progression): open state applies to the folder itself only */
+html body #infoov.jmlesov .jmgrp:not(.open) > .jmgb{display:none!important}
+html body #infoov.jmlesov .jmgrp:not(.open) > .jmgh .jmgv{rotate:0deg!important}
+
+html body #infoov.jmlesov .jmgrp.sub{margin-top:6px}
+html body #infoov.jmlesov .jmgrp.sub > .jmgh .jmgno{min-width:38px;flex:none}
+html body #infoov.jmlesov .jmgrp.sub > .jmgh .jmgnt{font-size:13px}
+html body #infoov.jmlesov .jmgrp.sub > .jmgh .jmgnt .tw{font-size:10.5px;letter-spacing:.05em}
+html body #infoov.jmlesov .jmgrp.sub > .jmgh .jmgnt .rn{font-size:13px}
+
+html body #infoov.jmlesov .jmgrp.sub > .jmgh .jmgn{flex-basis:114px!important;width:114px!important}
+/* the lesson that is loaded right now */
+html body #infoov.jmlesov .iob .jmrow.cur{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ac) 70%,transparent);background:color-mix(in srgb,var(--ac) 10%,color-mix(in srgb,var(--ink) 6%,transparent))}
+/* folder fully done: accent tick just before the open arrow */
+html body #infoov.jmlesov .jmgh .jmgok{display:none;width:18px;height:18px;color:var(--ac);flex:none;margin-left:auto;margin-right:2px}
+html body #infoov.jmlesov .jmgh .jmgok svg{width:100%;height:100%;display:block}
+html body #infoov.jmlesov .jmgrp.alldone > .jmgh .jmgok{display:block}
+/* ticked lessons keep their normal look; boxes can be slid over */
+html body #infoov.jmlesov .iob .jmrow.done .jmrtx{color:inherit}
+html body #infoov.jmlesov .iob .jmrow .jmck{touch-action:none}
+/* lessons reset dialog: title only, everything in caps */
+#jmlrst b{display:block;text-align:center;text-transform:uppercase;letter-spacing:.1em;font:600 14px/1.2 system-ui,-apple-system,sans-serif;margin:4px 0 18px}
+#jmlrst .ra{justify-content:center}
+#jmlrst .ra button{text-transform:uppercase;letter-spacing:.08em;font-size:12.5px;padding:10px 18px}
+#jmlrst .rb{padding:20px 22px 18px}
+html body #infoov.jmlesov .jmrow .jmtt .tq{display:inline-block}
+
+html body #infoov.jmlesov .jmrow .jmtt .tq{min-width:7.2em}
+html body #infoov.jmlesov .iob .jmrow .jmrt > b{min-width:42px;flex:none}
+/* lessons bar: the line sits closer under the title */
+html body #infoov.jmlesov .iot{min-height:0!important;box-sizing:border-box}
+html body #infoov.jmlesov .iot .jmlrb{top:50%!important}
+html body #infoov.jmlesov .iot{padding-top:0!important;padding-bottom:0!important;height:50px}
+/* palette icon: its dots are always rainbow, whatever the accent */
+html body.jmrainbow main .jmpalb svg circle:nth-of-type(1){fill:#ff4d4d!important}
+html body.jmrainbow main .jmpalb svg circle:nth-of-type(2){fill:#ffb21e!important}
+html body.jmrainbow main .jmpalb svg circle:nth-of-type(3){fill:#2fd27a!important}
+html body.jmrainbow main .jmpalb svg circle:nth-of-type(4){fill:#3aa8ff!important}
+/* view switch: the highlighted pill is a spectrum, like the palette */
+
+html body.jmrainbow main#app > .c-top .jmvsw .jmvk{background:#f1f1f1!important}
+/* view switch: when selected, Simple's square takes the palette's spectrum outline, Detailed's four squares each get their own colour */
+
+/* restored: tempo / seconds / time-signature picker rules (the picker was wrongly treated as unused in the clean-up) */
+#spm svg.jnum{display:inline-block;vertical-align:middle;overflow:visible}
+#spm svg.jnum path{fill:none;stroke:currentColor;stroke-width:1.6px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#spm .sfx{margin-left:4px;font-size:.85em;opacity:.8}

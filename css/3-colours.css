@@ -1,0 +1,1141 @@
+@charset "UTF-8";
+html body.jmrainbow #jmmix#jmmix .mxs button.on{background:linear-gradient(90deg,var(--v0),var(--v1),var(--v2))!important;color:#141414!important;border-color:transparent!important;box-shadow:none!important;font-weight:700}
+
+/* progression card: current numeral lit, short thin dashes */
+
+
+
+
+/* card power buttons (rainbow): key yellow, chord teal, mode purple, voicing blue (progression red set above) */
+html body.jmrainbow main .pw[data-k=numk][aria-pressed=true]{color:#ffe14a!important}
+
+
+
+
+
+html body.jmrainbow main .pw[data-k=sym][aria-pressed=true]{color:#2fd27a!important}
+html body.jmrainbow main .pw[data-k=mode][aria-pressed=true]{color:var(--jhl)!important}
+html body.jmrainbow main .pw[data-k=notes][aria-pressed=true]{color:#3aa8ff!important}
+
+
+/* play / stop: no colour — always white */
+html body main#app #tp#tp #btn,html body main#app #tp#tp #stp,html body.jmrainbow main#app #tp#tp #btn.act,html body.jmrainbow main#app #tp#tp #btn.lit,html body.jmrainbow main#app #tp#tp #stp.act,html body.jmrainbow main#app #tp#tp #stp.lit,html body main#app #tp#tp #btn.act,html body main#app #tp#tp #stp.act{color:#f1f1f1!important}
+html body.jmrainbow main#app #tp#tp #btn svg path,html body.jmrainbow main#app #tp#tp #stp svg rect,html body main#app #tp#tp #btn svg path,html body main#app #tp#tp #stp svg rect{fill:currentColor!important;stroke:currentColor}
+html body.jmrainbow main#app #tp#tp #btn.act svg path,html body.jmrainbow main#app #tp#tp #btn.lit svg path,html body.jmrainbow main#app #tp#tp #stp.act svg rect,html body.jmrainbow main#app #tp#tp #stp.lit svg rect{fill:currentColor!important;stroke:currentColor!important}
+
+
+/* time card: the numbers that switch on fade up to white (and the others fade down) instead of snapping */
+html body main .c-time #kdt .tbpm,html body main .c-time #kdt .tsig,html body main .c-time #kdt .tsec{transition:color .55s ease-out!important}
+/* voicing card: drums + bass side by side at the top middle, title pushed below them; ♭♭/× under 7/3, no shadow */
+
+
+html body main#app > .c-voicing .jmdbl.jmdbl{top:38px!important;bottom:auto!important;box-shadow:none!important}
+
+html body main#app > .c-voicing .jmdbl.jmdbl,html body main#app > .c-voicing .jmdbl.jmdbl span{text-shadow:#000 1.6px 0 0,#000 1.48px .61px 0,#000 1.13px 1.13px 0,#000 .61px 1.48px 0,#000 0 1.6px 0,#000 -.61px 1.48px 0,#000 -1.13px 1.13px 0,#000 -1.48px .61px 0,#000 -1.6px 0 0,#000 -1.48px -.61px 0,#000 -1.13px -1.13px 0,#000 -.61px -1.48px 0,#000 0 -1.6px 0,#000 .61px -1.48px 0,#000 1.13px -1.13px 0,#000 1.48px -.61px 0!important}
+html body main#app > .c-voicing > .jmdbl.jmdbl{background:none!important;box-shadow:none!important}
+
+/* voicing card: drums bottom left, bass bottom right (title back in its original place) */
+html body main#app > .c-voicing .jtrv.jtrv{top:auto!important;bottom:8px!important;left:8px!important;right:8px!important;transform:none!important;display:flex!important;flex-direction:row!important;justify-content:space-between!important;gap:0;width:auto!important;height:auto!important;pointer-events:none}
+
+/* notes / voicing card: every toggle is white when on (7/3, drums, bass, double accidentals) */
+html body main#app > .c-voicing .jm73.jm73 input:checked + span,html body main#app > .c-voicing .jm73.jm73 input:checked + span *{color:#fff!important}
+
+html body main#app > .c-voicing > .jmdbl.jmdbl[aria-pressed="true"],html body main#app > .c-voicing > .jmdbl.jmdbl[aria-pressed="true"] span{color:#fff!important}
+/* ...and grey when off, like the cards' power buttons, so on and off stay easy to tell apart */
+html body main#app > .c-voicing .jm73.jm73 input:not(:checked) + span,html body main#app > .c-voicing .jm73.jm73 input:not(:checked) + span *{color:#767676!important}
+
+html body main#app > .c-voicing > .jmdbl.jmdbl:not([aria-pressed="true"]),html body main#app > .c-voicing > .jmdbl.jmdbl:not([aria-pressed="true"]) span{color:#767676!important}
+/* ♭♭/× centred exactly under 7/3 */
+
+/* voicing / notes card power button: white when on */
+html body.jmrainbow main .pw.pw[data-k=notes][aria-pressed=true],html body main .pw.pw[data-k=notes][aria-pressed=true]{color:#fff!important}
+/* rainbow preset: the selected value in the BPM / seconds / time-signature menus is a slowly drifting colour spectrum
+   (gentle hue drift only, no brightness pulses or flashing) */
+@keyframes jmspec{from{background-position:0% 50%}to{background-position:100% 50%}}
+
+
+
+/* rainbow preset, BPM menu: every tempo range has its own colour, slow = cool, fast = hot.
+   names in their colour, the selected range filled with it (a gradient within its own colour family), the number frame follows */
+
+html body.jmrainbow #spm.tmp2:has(.c1 button.cur:nth-child(1)) .band{border-color:#a07bff!important;background:color-mix(in srgb,#a07bff 18%,transparent)!important}
+
+html body.jmrainbow #spm.tmp2:has(.c1 button.cur:nth-child(2)) .band{border-color:#7d8cff!important;background:color-mix(in srgb,#7d8cff 18%,transparent)!important}
+
+html body.jmrainbow #spm.tmp2:has(.c1 button.cur:nth-child(3)) .band{border-color:#3aa8ff!important;background:color-mix(in srgb,#3aa8ff 18%,transparent)!important}
+
+html body.jmrainbow #spm.tmp2:has(.c1 button.cur:nth-child(4)) .band{border-color:#18c4c9!important;background:color-mix(in srgb,#18c4c9 18%,transparent)!important}
+
+html body.jmrainbow #spm.tmp2:has(.c1 button.cur:nth-child(5)) .band{border-color:#2fd27a!important;background:color-mix(in srgb,#2fd27a 18%,transparent)!important}
+
+html body.jmrainbow #spm.tmp2:has(.c1 button.cur:nth-child(6)) .band{border-color:#9bdc3a!important;background:color-mix(in srgb,#9bdc3a 18%,transparent)!important}
+
+html body.jmrainbow #spm.tmp2:has(.c1 button.cur:nth-child(7)) .band{border-color:#e8e23a!important;background:color-mix(in srgb,#e8e23a 18%,transparent)!important}
+
+html body.jmrainbow #spm.tmp2:has(.c1 button.cur:nth-child(8)) .band{border-color:#ffb21e!important;background:color-mix(in srgb,#ffb21e 18%,transparent)!important}
+
+html body.jmrainbow #spm.tmp2:has(.c1 button.cur:nth-child(9)) .band{border-color:#ff7a2e!important;background:color-mix(in srgb,#ff7a2e 18%,transparent)!important}
+
+html body.jmrainbow #spm.tmp2:has(.c1 button.cur:nth-child(10)) .band{border-color:#ff4d4d!important;background:color-mix(in srgb,#ff4d4d 18%,transparent)!important}
+
+
+
+/* seconds menu: per-duration colours that react live (see ui.js) */
+
+
+
+
+
+html body.jmrainbow main .c-time .tsec.jsecc,html body.jmrainbow main .c-time .tsec.jsecc *{color:var(--jsc)!important;transition:none!important}
+
+/* lessons: level colours from the mixer gradients (see ui.js) */
+html body.jmrainbow #infoov .iob > .jmgrp[style*="--jlc"]{--ac:var(--jlc)!important;--ac0:var(--jlc)!important;--ac2:var(--jlc)!important}
+
+html body.jmsimple main .pw.pw[data-k=sym][aria-pressed=true],html body.jmsimple.jmrainbow main .pw.pw[data-k=sym][aria-pressed=true]{color:#fff!important}
+
+/* keyboard card (rainbow preset, both views): lit keys show the colour spectrum by their position, low = red ... high = violet */
+
+/* time card: clock and metronome icons plain white */
+
+/* progression type 'None': the degree lives in the progression bar, not next to the chord */
+html body.jmpnone #sym .rn{display:none!important}
+/* NONE in the progression list: set like the other word-named entries */
+
+
+/* progression card off: no degree next to the chord either */
+html body.jmpoff #sym .rn{display:none!important}
+/* key, progression and chord cards share the mode card's teal; the bottom keyboard lights its keys in the mode card's dark teal */
+html body.jmrainbow main#app > .card.c-chord.c-chord{--ac:var(--jhl3)!important;--ac0:var(--jhl3)!important;--ac2:var(--jhl4)!important}
+html body.jmrainbow main .pw.pw[data-k=numk][aria-pressed=true],html body.jmrainbow:not(.jmsimple) main .pw.pw[data-k=sym][aria-pressed=true]{color:var(--jhl)!important}
+html body.jmrainbow main#app #sym .rn{color:var(--jhl)!important}
+html body.jmrainbow main#app > .c-kbd .jmkb rect.kw.on,html body.jmrainbow main#app > .c-kbd .jmkb rect.kb.on,html body.jmrainbow main#app > .c-kbd .jmkb rect.kwl.on,html body.jmrainbow main#app > .c-kbd .jmkb rect.kbl.on{fill:var(--jhl3)!important;filter:none!important}
+html body.jmrainbow main#app > .c-kbd.c-kbd .jmkb.jmkb rect.on.on{fill:var(--jhl3)!important;filter:none!important}
+html body.jmrainbow main#app > .c-kbd.c-kbd .jmspk.jmspk,html body.jmrainbow main#app > .c-kbd.c-kbd .jmspk.jmspk *{--ac:var(--jhl)}html body.jmrainbow main#app > .c-kbd.c-kbd{--ac:var(--jhl3)!important;--ac0:var(--jhl3)!important;--ac2:var(--jhl4)!important}
+/* single chord degree (progression type NONE) in white; every card power button white when on */
+
+html body.jmrainbow main .pw.pw.pw[aria-pressed=true],html body main .pw.pw.pw[aria-pressed=true]{color:#fff!important}
+html body.jmrainbow:not(.jmsimple) main .pw.pw.pw[data-k=sym][aria-pressed=true],html body main .pw.pw.pw[data-k=sym][aria-pressed=true]{color:#fff!important}
+/* the chord card never shows a degree numeral, only the chord (the numeral stays in the markup for the progression bar) */
+html body main#app #sym#sym .rn,html body.jmsimple.jmdeg main#app .c-chord #sym#sym .rn{display:none!important}
+/* keyboard card: the piano speaker button is gone (piano mute lives in the mixer); its space stays so nothing moves */
+html body main#app .c-kbd .jmspk{visibility:hidden!important;pointer-events:none!important}
+/* mixer: the speaker next to each slider is that section's mute button */
+html body #jmmix .mxv .mxm{appearance:none;-webkit-appearance:none;background:none;border:0;padding:6px;margin:-6px;color:#cfcfcf;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;flex:none}
+html body #jmmix .mxv .mxm svg{width:18px;height:18px}
+html body #jmmix .mxv .mxm .mx{display:none}
+html body #jmmix .mxc.muted .mxv .mxm{color:#6a6a6a}
+html body #jmmix .mxc.muted .mxv .mxm .mx{display:inline}
+html body #jmmix .mxc.muted .mxv .mxm .mw{display:none}
+html body #jmmix .mxc .mxv input,html body #jmmix .mxc .mxv i{transition:opacity .25s ease}
+html body #jmmix .mxc.muted .mxv input,html body #jmmix .mxc.muted .mxv i{opacity:.35}
+html body #jmmix .mxv .mxm:active{transform:scale(.88)}
+html body #jmmix#jmmix .mxv .mxm.mxm{min-width:0!important;width:30px!important;height:30px!important;min-height:0!important;flex:0 0 30px!important;margin:-6px!important;padding:6px!important;box-shadow:none!important;border-radius:50%!important}
+/* settings (preset) tabs: teal highlight, matching the cards */
+html body.jmrainbow #sett#sett{--ac:var(--jhl)!important;--ac0:var(--jhl)!important;--ac2:var(--jhl3)!important;--ack:var(--jhl3)!important}
+
+/* mixer: mute sits where the preview play button was (same round button); the slider row has no icon any more */
+html body #jmmix .mxt .mxm .mx{display:none}
+html body #jmmix .mxt .mxm svg{width:20px;height:20px}
+html body #jmmix .mxc.muted .mxt .mxm .mx{display:inline}
+html body #jmmix .mxc.muted .mxt .mxm .mw{display:none}
+html body #jmmix#jmmix .mxc.muted .mxt .mxm{color:#7a7a7a!important;background:#2e2e2e!important}
+html body #jmmix#jmmix .mxc.muted .mxt .mxm svg,html body #jmmix#jmmix .mxc.muted .mxt .mxm svg *{color:#7a7a7a!important}
+/* lit keys (mode card + bottom keyboard) in the same brighter teal as the degree highlight */
+
+
+html body.jmrainbow main#app > .c-kbd.c-kbd .jmkb.jmkb rect.on.on.on{fill:var(--jhl)!important}
+
+/* voicing card: 7/3 and ♭♭/× stacked under the power button; settings button top right */
+
+html body main#app > .c-voicing > .jmdbl.jmdbl{left:3px!important;right:auto!important;top:74px!important;bottom:auto!important;transform:none!important}
+html body main#app > .c-voicing > .jmvst{position:absolute!important;top:5px!important;right:5px!important;left:auto!important}
+/* chord tab: chord settings only, with the one-staff chord display */
+html body[data-sopen=chord] #sett #p1 > #vmx,html body[data-sopen=chord] #sett #p1 > #vvis{display:none!important}
+html body[data-sopen=chord] #sett #p1 > #tower.jmgone{display:block!important}
+/* voicings tab: voicing choice only */
+
+html body main#app > .c-voicing.c-voicing > .jmvst.st{display:grid!important;place-items:center}
+html body main#app > .c-voicing.c-voicing > .jmvst.st{z-index:8!important}
+
+html body[data-sopen=chord] #sett #p1{justify-content:flex-start!important}
+html body[data-sopen=chord] #sett #p1 > #tower > .jmx{display:grid!important}
+html body[data-sopen=chord] #sett #p1 > #tower{position:relative!important}
+html body[data-sopen=chord] #sett #p1 > #tower > .jmx{position:absolute!important;top:6px!important;left:6px!important;right:auto!important;bottom:auto!important;margin:0!important}
+html body[data-sopen=chord] #sett #p1 > #tower > .tsym{display:block!important;position:absolute!important;top:8px!important;left:50%!important;transform:translateX(-50%)!important;margin:0!important}
+html body[data-sopen=chord] #sett #p1 > #tower > .jmx.jmx{top:10px!important;left:10px!important}html body[data-sopen=chord] #sett #p1 > #tower{padding-top:30px!important}
+
+/* voicings tab: the staff card first, the voicing types under it */
+
+
+
+
+/* voicings tab: spacious cards, the voicing list set like the progression list (name | what it is) */
+
+
+
+
+
+
+
+html body[data-sopen=voicing] #vmx .vmg.vgrid{display:flex!important;flex-direction:column!important;gap:0!important;position:relative!important}
+html body[data-sopen=voicing] #vmx .vmg .xmp.vpp{display:none!important}
+html body[data-sopen=voicing] #vmx .vgr{display:block!important;padding:5px 0!important;margin:0!important}
+
+
+html body[data-sopen=voicing] #vmx .vgc{display:flex!important;flex-direction:column!important;gap:0!important;margin:0!important;padding:0!important}
+html body[data-sopen=voicing] #vmx .vmi.vmi{display:grid!important;grid-template-columns:44% 56%!important;align-items:center!important;width:100%!important;text-align:left!important;margin:0!important;padding:9px 12px!important;min-height:0!important;height:auto!important;border-radius:999px!important;background:none!important;box-shadow:none!important;border:0!important;
+ font:500 13px/1.1 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.52px!important;color:#f1f1f1!important;transform:none!important}
+
+
+
+
+
+
+
+
+/* bottom keyboard: lit keys a touch darker than the degree teal */
+html body.jmrainbow main#app > .c-kbd.c-kbd .jmkb.jmkb rect.on.on.on.on{fill:var(--jhl2)!important}
+/* no dashes between numerals: the dash keeps its width as a gap, but is not drawn */
+html body #infoov .dsh{visibility:hidden!important}
+/* progression list, named progressions: numerals on the left (like the top half), the name on the right as the grey caps label */
+
+
+
+
+/* voicings tab: names in caps, set like the named progressions */
+
+
+/* chord tab: Force chord card set like the progression tab: quiet header, clean pill keys, teal tint when chosen */
+html body #sett #rtc#rtc{padding:14px 14px 16px!important;border-radius:20px!important;background:#1d1d1d!important}
+html body #sett #rtc .rth{min-height:30px!important;margin:0 0 12px!important;align-items:center!important}
+html body #sett #rtc .rth > b{font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:1.17px!important;color:#989898!important;text-transform:uppercase!important}
+html body #sett #rtc #rtn{display:none!important}
+html body #sett #rtc .rtg{row-gap:8px!important}
+
+html body #sett#sett#sett#sett #rtc#rtc .rth .rq.rq{background:none!important;border:1px solid rgba(241,241,241,.22)!important;color:#cfcfcf!important;-webkit-text-fill-color:#cfcfcf!important;box-shadow:none!important;font:600 13px/1 system-ui,-apple-system,sans-serif!important}
+html body #sett#sett#sett#sett #rtc .rtb,html body #sett#sett#sett#sett #rtc .rtb:not(.on){background:rgba(241,241,241,.05)!important;border:0!important;box-shadow:none!important;border-radius:999px!important;height:30px!important}
+html body #sett#sett#sett#sett #rtc .rtb,html body #sett#sett#sett#sett #rtc .rtb *{color:#f1f1f1!important;-webkit-text-fill-color:#f1f1f1!important}
+html body #sett#sett#sett#sett #rtc .rtb .rl{font:500 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.3px!important}
+html body #sett#sett#sett#sett #rtc .rtb.on{background:color-mix(in srgb,var(--jhl) 16%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--jhl) 55%,transparent)!important}
+html body #sett#sett#sett#sett #rtc .rtb.on,html body #sett#sett#sett#sett #rtc .rtb.on *{color:#f1f1f1!important;-webkit-text-fill-color:#f1f1f1!important}
+/* Chord types: book top right (plain icon, no circle); reset in the card's bottom-right corner */
+html body #sett#sett#sett #xwh .jmq.jmbook{background:none!important;border:0!important;box-shadow:none!important;color:#f1f1f1!important;width:30px!important;height:30px!important;min-width:0!important;padding:0!important;display:grid!important;place-items:center!important}
+html body #sett#sett#sett #xwh .jmq.jmbook svg{width:22px!important;height:22px!important}
+html body #sett#sett#sett #xwh{position:relative!important}
+html body #sett#sett#sett #xwh .xrs.xrs{position:absolute!important;right:12px!important;bottom:10px!important;top:auto!important;left:auto!important;margin:0!important}
+html body[data-sopen=chord] #sett #p1 > #tower > .jmx.jmx.jmx{transform:none!important;top:10px!important;left:10px!important}
+/* chord tab: the book sits in the staff card's top-right corner */
+html body #sett#sett#sett #tower > .jmq.jmbook{position:absolute!important;top:10px!important;right:10px!important;left:auto!important;bottom:auto!important;width:36px!important;height:36px!important;transform:none!important;margin:0!important;display:grid!important;place-items:center!important;background:none!important;border:0!important;box-shadow:none!important;color:#f1f1f1!important}
+
+/* Force chord: no ? button */
+html body #sett#sett#sett#sett #rtc#rtc .rth .rq.rq{display:none!important}
+/* main notes card: 7/3 and ♭♭/× are switched from the settings tab now */
+html body main#app > .c-voicing.c-voicing .jm73,html body main#app > .c-voicing.c-voicing > .jmdbl.jmdbl{display:none!important}
+/* the settings button shows in both views; in Simple the tab has no voicing list (Simple is always plain chords) */
+html body.jmsimple main#app > .c-voicing.c-voicing > .jmvst.st{display:grid!important}
+html body.jmsimple[data-sopen=voicing] #sett #p1 > #vmx{display:none!important}
+/* Display card (voicings tab only), set like the voicing list */
+html body #sett #p1 > #jmdisp{display:none}
+
+html body #jmdisp .dh{text-align:center;margin:0 0 8px}
+html body #jmdisp .dh b{font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:1.17px;color:#989898;text-transform:uppercase}
+html body #jmdisp .jdt{all:unset;box-sizing:border-box;display:grid;align-items:center;width:100%;padding:10px 12px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #jmdisp .jdt + .jdt{margin-top:2px}
+html body #jmdisp .dn{font:500 11.5px/1.1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.69px;color:#f1f1f1;text-transform:uppercase}
+html body #jmdisp .dd{font:500 9.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.57px;color:#8e8e8e;text-transform:uppercase;padding-left:12px;border-left:1px solid rgba(241,241,241,.14)}
+html body #jmdisp .sw{position:relative;width:34px;height:20px;border-radius:999px;background:#3a3a3a;transition:background-color .2s ease;margin-left:10px}
+html body #jmdisp .sw::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#cfcfcf;transition:transform .2s ease,background-color .2s ease}
+html body #jmdisp .jdt.on .sw{background:var(--jhl)}
+html body #jmdisp .jdt.on .sw::after{transform:translateX(14px);background:#fff}
+html body.jmsimple #jmdisp .jdt[data-t=dbl]{display:none}
+html body #jmdisp .sw{display:block!important;flex:none}
+html body #jmdisp .jdt{grid-template-columns:50% 1fr auto!important}
+html body #jmdisp .dn{white-space:nowrap}
+html body.jmsimple[data-sopen=voicing] #sett #p1 > #vvis{display:flex!important}
+
+html body #sett#sett#sett #xwh .xgr.xalt.jmline{position:relative!important}
+html body #sett#sett#sett #xwh .xgr.xalt.jmline > .xrs.xrs{position:absolute!important;right:0!important;top:-42px!important;bottom:auto!important;left:auto!important;margin:0!important}
+/* notes card: no bass / drums buttons (they are switched from the mixer; the buttons stay in the page, hidden, as the mixer drives them) */
+html body main#app > .c-voicing .jtrv.jtrv,html body main#app > .c-voicing .jlb.jlbas,html body main#app > .c-voicing .jlb.jldrm{display:none!important}
+/* a muted instrument: its whole section turns grey (icon, name, sound choices, slider, number); the mute button stays tappable */
+html body #jmmix#jmmix .mxc{transition:filter .25s ease,opacity .25s ease}
+html body #jmmix#jmmix .mxc.muted .mxt > svg,html body #jmmix#jmmix .mxc.muted .mxt > span,html body #jmmix#jmmix .mxc.muted .mxs,html body #jmmix#jmmix .mxc.muted .mxv{filter:grayscale(1)!important;opacity:.45!important;transition:filter .25s ease,opacity .25s ease}
+/* keyboard card: settings button where the speaker used to be */
+html body main#app .c-kbd .jmspk{display:none!important}
+html body main#app .c-kbd > .jmkst.st{display:grid!important;place-items:center;flex:none;color:#f1f1f1}
+/* keyboard labels on lit keys */
+html body main#app .c-kbd .jmkb{position:relative}
+html body .jmkl{position:absolute;inset:0;pointer-events:none}
+html body .jmkl span{position:absolute;transform:translate(-50%,-50%);font:700 9px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.2px;white-space:nowrap}
+html body .jmkl span.b{font-size:8px}
+/* the Keyboard page in the settings sheet */
+html body #sett #jmkset{display:none}
+
+html body[data-sopen=kbd] #sett #jmkset{display:flex!important;flex-direction:column;gap:12px;padding:10px 4px 24px}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+html body main#app > .c-kbd.c-kbd > .jmkpw{top:5px!important;left:5px!important;bottom:auto!important;transform:none!important;margin:0!important}
+/* mode card: lit keys a touch darker (same as the bottom keyboard) */
+
+
+/* key labels on: the keyboard card grows 26px (the notes card above gives it up); black-key labels sit above the keys, white-key labels below */
+
+
+html body.jmklab main#app > .c-kbd .jmkb{top:20px!important;bottom:20px!important}
+html body .jmkl span.b{top:-8px}
+html body .jmkl span.w{top:calc(100% + 9px)}
+html body .jmkl span{color:#e6e6e6;font-size:9px}
+html body main#app > .c-kbd .jmkb,html body main#app > .c-kbd{overflow:visible!important}
+/* the bottom keyboard shows in Simple view only; in Detailed the staff card takes its space */
+
+
+
+/* highlight colour: teal in the colourful preset; a colour picked from the palette replaces only this (darker shades follow it) */
+html{--jhl:#18c4c9;--jhl2:#13abb0;--jhl3:#0e9a9e;--jhl4:#0b7f8c}
+
+/* ===== settings polish ===== */
+/* book icons instead of black "?" circles */
+html body #sett#sett#sett button.jmq.jmbook,html body #sett#sett#sett#sett #rtc#rtc .rth .rq.jmbook{background:none!important;border:0!important;box-shadow:none!important;color:#f1f1f1!important;-webkit-text-fill-color:#f1f1f1!important;width:30px!important;height:30px!important;min-width:0!important;max-width:none!important;max-height:none!important;padding:0!important;display:grid!important;place-items:center!important}
+html body #sett button.jmq.jmbook svg{width:22px;height:22px}
+/* key tab: header + circle as one card, "Outside the key" card below; close button inside the top card */
+html body[data-sctx=key]:not(.jmpgm) #sett > .sht{display:none!important}
+html body[data-sctx=key]:not(.jmpgm) #sett #p3 > .gh.gr{position:relative;background:#1d1d1d;border-radius:20px 20px 0 0;margin:10px 4px 0!important;padding:16px 14px 6px!important;min-height:30px;justify-content:center!important;align-items:center!important}
+html body[data-sctx=key]:not(.jmpgm) #sett #p3 > #kw{background:#1d1d1d;border-radius:0 0 20px 20px;margin:0 4px 12px!important;padding:6px 10px 16px!important;box-sizing:border-box}
+html body[data-sctx=key]:not(.jmpgm) #sett #p3 > .gh.gr .kwt{font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:1.17px!important;color:#989898!important;text-transform:uppercase}
+html body[data-sctx=key]:not(.jmpgm) #sett #p3 > .gh.gr > span:not(.kwt){position:absolute!important;right:10px;top:10px}
+html body #sett #p3 > .gh.gr > .jmkeyx{display:none}
+html body[data-sctx=key]:not(.jmpgm) #sett #p3 > .gh.gr > .jmkeyx{display:grid!important;place-items:center;position:absolute;left:10px;top:10px;width:30px;height:30px;background:none!important;border:0!important;box-shadow:none!important;color:#f1f1f1!important}
+html body #sett #p3 > .gh.gr > .jmkeyx svg{width:22px;height:22px}
+html body[data-sctx=key]:not(.jmpgm) #sett #p3 #jmout{margin:0 4px!important;border-radius:20px!important;padding:14px 14px 16px!important;background:#1d1d1d!important}
+html body[data-sctx=key]:not(.jmpgm) #sett #p3 #jmout .gh.gr{position:relative;justify-content:center!important;margin-bottom:10px!important;min-height:30px;align-items:center!important}
+html body[data-sctx=key]:not(.jmpgm) #sett #p3 #jmout .gh.gr b{font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:1.17px!important;color:#989898!important;text-transform:uppercase}
+html body[data-sctx=key]:not(.jmpgm) #sett #p3 #jmout .gh.gr .oq{position:absolute!important;right:-4px;top:50%;transform:translateY(-50%)}
+html body[data-sctx=key]:not(.jmpgm) #sett #p3{justify-content:flex-start!important;padding-top:0!important}
+/* progression tab: no leftover circle-of-fifths header; rows never squeezed, the list scrolls instead */
+
+
+/* modes tab: card starts at the top */
+html body[data-sopen=mode] #sett #pm{margin-top:4px!important;margin-bottom:auto!important}
+html body[data-sctx=key]:not(.jmpgm) #sett #p3{row-gap:0!important;gap:0!important}
+html body[data-sctx=key]:not(.jmpgm) #sett #p3 > #kw{margin-bottom:12px!important}
+html body #sett#sett#sett#sett #p3 > .gh.gr button.jmq.jmbook{background:none!important;border-radius:0!important}
+html body[data-sctx=key]:not(.jmpgm) #sett #p3 > #kw,html body[data-sctx=key]:not(.jmpgm) #sett #p3 > .gh.gr{width:auto!important;max-width:none!important;align-self:stretch!important;margin-left:4px!important;margin-right:4px!important}
+html body[data-sctx=key]:not(.jmpgm) #sett #p3 > #kw svg{display:block;margin:0 auto}
+html body[data-sopen=mode] #sett#sett#sett #pm#pm{margin-top:4px!important;margin-bottom:auto!important}
+html body[data-sctx=key]:not(.jmpgm) #sett#sett #p3#p3{justify-content:flex-start!important}
+/* key tab: the title row sits inside the circle's card, so they read as one card */
+html body[data-sctx=key]:not(.jmpgm) #sett#sett #p3 > .gh.gr{background:none!important;margin:10px 4px -48px!important;position:relative;z-index:2;padding:14px 14px 0!important}
+html body[data-sctx=key]:not(.jmpgm) #sett#sett #p3 > #kw{border-radius:20px!important;padding-top:46px!important}
+/* progression list: rows share the height when there is room, but never get shorter than 21px */
+
+html body[data-sctx=key]:not(.jmpgm) #sett#sett #p3#p3 > #kw{max-width:none!important;box-sizing:border-box!important}
+html body #sett#sett#sett#sett#sett #rtc#rtc .rth .rq.rq{display:none!important}
+/* chord tab: the same 12px between cards as the other tabs */
+html body[data-sopen=chord] #sett #p1{gap:12px!important;row-gap:12px!important}
+/* Simple view notes preview: shorter staff card (one staff) */
+/* Simple view notes preview: crop away the bass staff so it shows one staff, like the Simple view */
+
+
+
+/* key / progression card: a little more room (the staff card below gives it up) */
+html body:not(.jmsimple) main#app,html body.jmklab:not(.jmsimple) main#app{grid-template-rows:44px 50px 62px 108px minmax(200px,1fr)!important}
+/* progression tab: always one screen, no scrolling; rows share the height */
+
+/* ===== settings symmetry: 16px sides, first card 12px from the top, 12px between cards, ✕ and book 10px from their corners (36px) ===== */
+
+
+
+html body[data-sopen=chord] #sett#sett #p1#p1{padding-top:4px!important;gap:12px!important;row-gap:12px!important}
+html body[data-sopen=chord] #sett #p1 > #tower,html body[data-sopen=chord] #sett #p1 > #xwh,html body[data-sopen=chord] #sett #p1 > #rtc{margin:0!important}
+html body[data-sctx=key]:not(.jmpgm) #sett#sett #p3#p3 > .gh.gr{margin:4px 0 -48px!important}
+html body[data-sctx=key]:not(.jmpgm) #sett#sett #p3#p3 > #kw{width:100%!important;margin:0 0 12px!important}
+html body[data-sctx=key]:not(.jmpgm) #sett#sett #p3#p3 #jmout{margin:0!important}
+/* ✕ and book: same corner spots everywhere */
+html body #sett#sett#sett .jmx.jmx,html body #sett#sett#sett .kx.kx,html body #sett#sett#sett .jmkeyx.jmkeyx{width:36px!important;height:36px!important}
+html body[data-sctx=key]:not(.jmpgm) #sett#sett #p3 > .gh.gr > .jmkeyx{top:10px!important;left:10px!important;transform:none!important}
+html body[data-sctx=key]:not(.jmpgm) #sett#sett #p3 > .gh.gr > span:not(.kwt){top:10px!important;right:10px!important;transform:none!important}
+html body #sett#sett#sett#sett #p3 > .gh.gr button.jmq.jmbook{width:36px!important;height:36px!important}
+
+
+
+
+html body #sett#sett #pm#pm{position:relative!important}
+html body #sett#sett #pm#pm .jmx{position:absolute!important;top:10px!important;left:10px!important;margin:0!important;transform:none!important}
+html body #sett#sett #pm#pm .pmq,html body #sett#sett #pm#pm .pmh .rs:not(.jmx){position:absolute!important;top:10px!important;right:10px!important;margin:0!important;transform:none!important}
+
+html body[data-sopen=chord] #sett#sett #p1 > #tower > .jmx.jmx.jmx{top:10px!important;left:10px!important}
+/* small phones: chord and voicing tabs fit one screen too (tighter inner spacing) */
+@media (max-height:700px){
+ 
+ 
+ 
+ 
+ html body[data-sopen=chord] #sett #p1 > #tower{padding-top:22px!important}
+}
+
+html body #sett#sett #pm#pm .pmh{position:static!important}
+html body[data-sctx=key]:not(.jmpgm) #sett#sett #p3#p3 > .gh.gr{margin-top:8px!important}
+html body[data-sctx=key]:not(.jmpgm) #sett#sett #p3 > .gh.gr > .jmkeyx,html body[data-sctx=key]:not(.jmpgm) #sett#sett #p3 > .gh.gr > span:not(.kwt){top:6px!important}
+
+html body[data-sopen=chord] #sett#sett#sett #p1 > #rtc,html body[data-sopen=chord] #sett#sett#sett #p1 > #xwh{margin:0!important}
+
+
+
+
+
+/* chord card: the symbol may use the card's full width (8px each side) now that no degree sits beside it */
+html body main#app .c-chord #sym#sym{left:8px!important;right:8px!important}
+
+/* mode card: lit black keys a shade darker than lit white keys */
+
+
+/* card header controls (on + settings) sit back at 55% white so the card's content leads; full white while pressed */
+html body main#app .card :is(.ic.pw[aria-pressed=true],.ic.st) svg{opacity:.55;transition:opacity .25s ease}
+html body main#app .card :is(.ic.pw[aria-pressed=true],.ic.st):active svg{opacity:1;transition:opacity .06s ease}
+html body main#app .card .ic.pw[aria-pressed=false] svg{opacity:.6}
+
+/* modes tab fills the page: rows share the height, text scaled up by script (--pmk) */
+html body[data-sopen=mode] #sett#sett#sett #pm#pm.jmpmfill{display:flex!important;flex-direction:column!important;box-sizing:border-box!important;min-height:0!important;margin-bottom:0!important}
+html body[data-sopen=mode] #sett#sett#sett #pm#pm.jmpmfill .pmrp{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;min-height:0!important}
+html body[data-sopen=mode] #sett#sett#sett #pm#pm.jmpmfill .pmrp>.pmrr{flex:1 1 0!important;height:auto!important;min-height:0!important;align-items:center!important}
+html body[data-sopen=mode] #sett#sett#sett #pm#pm.jmpmfill .pmrl{flex:0 0 var(--pmw,112px)!important;letter-spacing:.06em!important}
+html body[data-sopen=mode] #sett#sett#sett #pm#pm.jmpmfill .pmrr .pms{font-size:calc(9px*var(--pmk,1))!important;height:auto!important;min-height:calc(22px*var(--pmk,1))!important;padding:calc(2px*var(--pmk,1)) calc(7px*var(--pmk,1))!important}
+html body[data-sopen=mode] #sett#sett#sett #pm#pm.jmpmfill .pmrr .pms i{font-size:calc(8px*var(--pmk,1))!important}
+html body[data-sopen=mode] #sett#sett#sett #pm#pm.jmpmfill .pmrc{grid-template-columns:calc(76px*var(--pmk,1)) calc(44px*var(--pmk,1)) auto!important;column-gap:calc(3px*var(--pmk,1))!important;padding-left:calc(10px*var(--pmk,1))!important}
+
+/* keyboard card key labels: soft shadow like the other card text */
+html body main#app .jmkl.jmkl span{text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.55)!important}
+
+/* modes tab: thin lines between the modes (each row = a mode and its variations) */
+html body[data-sopen=mode] #sett#sett#sett #pm#pm .pmrp>.pmrr+.pmrr{border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)!important}
+
+/* lessons list: no arrow on the rows (tapping selects; the lesson starts when the list closes) */
+html body #infoov .jmrow .jmchev{display:none!important}
+
+/* voicing card (detailed): plain voicing name in place of the sliding wheel */
+
+html body main#app .c-voicing .jmvb .jmvs{visibility:hidden!important}
+
+
+
+/* Chords tab info card */
+
+
+
+
+
+
+/* time card: metronome needle and clock hands in the highlight colour; speaker in the "on" grey */
+
+
+
+html body main#app .tps{color:#fff!important}
+html body main#app .tps svg{opacity:.55!important}
+
+
+
+
+@media (max-height:700px){
+ body[data-sopen=chord] #sett#sett #p1 #tower .twb,body[data-sopen=chord] #sett#sett #p1 #tower .tws,body[data-sopen=chord] #sett#sett #p1 #tower .twln{height:86px!important}
+ 
+ 
+}
+
+
+/* mixer: levels only, no sound choices */
+html body .mxs{display:none!important}
+
+/* mixer: levels-only cards — larger icons, titles, mute buttons and faders filling each card */
+html body #jmmix#jmmix .mxc.mxc{flex-direction:column!important;justify-content:center!important}
+html body #jmmix#jmmix .mxc .mxt{height:auto!important;align-items:center!important}
+html body #jmmix#jmmix .mxc .mxt>svg{flex:0 0 auto;box-sizing:content-box;background:color-mix(in srgb,currentColor 14%,transparent)}
+html body #jmmix#jmmix .mxc .mxt>span{font:600 16px/1.1 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.14em!important;flex:1 1 auto}
+html body #jmmix#jmmix .mxc .mxt .mxm{flex:0 0 auto}
+
+html body #jmmix#jmmix .mxc .mxv{align-items:center!important;height:auto!important}
+
+html body #jmmix#jmmix .mxc .mxv i{font:600 18px/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;font-variant-numeric:tabular-nums;width:auto!important;text-align:right;font-style:normal;color:#fff!important;opacity:.85;letter-spacing:0!important}
+@media (min-height:760px){
+ html body #jmmix#jmmix .mxc.mxc{gap:26px!important;padding:18px 22px!important}
+ html body #jmmix#jmmix .mxc .mxt>svg{width:36px!important;height:36px!important;padding:11px;border-radius:16px}
+ html body #jmmix#jmmix .mxc .mxt>span{font-size:19px!important}
+ html body #jmmix#jmmix .mxc .mxt .mxm{width:54px!important;height:54px!important}
+ html body #jmmix#jmmix .mxc .mxt .mxm svg{width:28px!important;height:28px!important}
+ html body #jmmix#jmmix .mxc .mxv input[type=range]{height:12px!important;border-radius:6px!important}
+ html body #jmmix#jmmix .mxc .mxv i{font-size:21px!important;min-width:40px!important}
+}
+/* simple view: keyboard card the same size and place as in Detailed */
+
+html body.jmklab.jmsimple main#app{grid-template-rows:44px 50px minmax(150px,1.1fr) minmax(150px,1.6fr) var(--jkbh,96px)!important}
+
+/* bottom keyboard — flat tiles */
+html body main#app > .c-kbd .jmkb.jmkb{filter:none!important}
+html body main#app > .c-kbd .jmkb .kw{fill:#f2f2f2!important;stroke:none!important}
+html body main#app > .c-kbd .jmkb .kb{fill:#2b2b2b!important;stroke:none!important}
+html body main#app > .c-kbd .jmkb .kgap{fill:var(--card,#1d1d1d);pointer-events:none}
+/* detailed view: bottom keyboard back, under the staff card */
+html body:not(.jmsimple) main#app > .c-kbd{display:block!important;grid-area:6/1/7/3!important}
+html body:not(.jmsimple) main#app{grid-template-rows:44px 50px 62px 108px minmax(200px,1fr) var(--jkbh,96px)!important}
+html body.jmklab:not(.jmsimple) main#app{grid-template-rows:44px 50px 62px 108px minmax(200px,1fr) calc(var(--jkbh,96px) + 26px)!important}
+/* detailed view: grand staff lifted a little so low bass notes and their ledger lines have room */
+html body:not(.jmsimple) main#app > .c-voicing #svg{translate:0 -14px;overflow:visible}
+
+
+/* colour menu: one row over the play + time cards */
+html body #jmpal.jmrow{display:flex!important;align-items:center;justify-content:space-between;padding:0 12px!important;gap:0!important;border-radius:22px;box-sizing:border-box}
+html body #jmpal.jmrow .jmsw{width:var(--sw,32px)!important;height:var(--sw,32px)!important;flex:none}
+/* mixer, compact cards at the top; the panel still covers the page */
+
+html body #jmmix#jmmix .mxc.mxc{flex:0 0 auto!important;border-radius:16px!important}
+html body #jmmix#jmmix .mxc .mxt{gap:11px!important}
+html body #jmmix#jmmix .mxc .mxt>svg{width:22px!important;height:22px!important;padding:7px!important;border-radius:11px!important}
+html body #jmmix#jmmix .mxc .mxt>span{font-size:13px!important}
+html body #jmmix#jmmix .mxc .mxt .mxm{width:36px!important;height:36px!important}
+html body #jmmix#jmmix .mxc .mxt .mxm svg{width:19px!important;height:19px!important}
+html body #jmmix#jmmix .mxc .mxv{gap:12px!important}
+html body #jmmix#jmmix .mxc .mxv input[type=range]{height:8px!important;border-radius:4px!important}
+html body #jmmix#jmmix .mxc .mxv i{font-size:15px!important;min-width:28px!important}
+html body #jmmix#jmmix input[type=range]::-webkit-slider-thumb{width:18px!important;height:18px!important}
+html body #jmmix#jmmix input[type=range]::-moz-range-thumb{width:18px!important;height:18px!important}
+html body #jmpal.jmrow[hidden]{display:none!important}
+/* Outside the key: Modes-list look — thin lines, no pills, two-line uppercase labels */
+html body #sett#sett #jmout .og{margin:0 2px}
+html body #sett#sett #jmout .ob{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;height:50px;padding:0 12px;cursor:pointer;border-radius:10px;transition:background-color .2s ease,color .2s ease;-webkit-tap-highlight-color:transparent}
+html body #sett#sett #jmout .ob:nth-child(-n+3){border-bottom:1px solid rgba(255,255,255,.1);border-radius:10px 10px 0 0}
+html body #sett#sett #jmout .ob:nth-child(n+4){border-radius:0 0 10px 10px}
+html body #sett#sett #jmout .ob small{font:500 9.5px/1.1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8e8e8e}
+html body #sett#sett #jmout .ob b{font:600 12.5px/1.1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;color:#f1f1f1;white-space:nowrap}
+html body #sett#sett #jmout .ob b .rnd{font:inherit}
+html body #sett#sett #jmout .ob.on,html body #sett#sett #jmout .ob[aria-pressed=true]{background:color-mix(in srgb,var(--jhl) 16%,transparent)!important}
+html body #sett#sett #jmout .ob.on b,html body #sett#sett #jmout .ob[aria-pressed=true] b{color:var(--jhl)}
+html body #sett#sett #jmout .ob.on small,html body #sett#sett #jmout .ob[aria-pressed=true] small{color:#cfcfcf}
+html body #sett#sett #jmout .ob:active{scale:.96}
+html body #sett#sett #jmout .og .ob.ob:nth-child(-n+3){border-bottom:1px solid rgba(255,255,255,.1)!important;border-top:0!important;border-left:0!important;border-right:0!important}
+/* mixer: master card, M / S buttons */
+html body #jmmix#jmmix .mxc .mxt .mxM,html body #jmmix#jmmix .mxc .mxt .mxS{all:unset;box-sizing:border-box;flex:0 0 auto;width:32px!important;height:32px!important;border-radius:9px;display:grid;place-items:center;font:700 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;background:#2e2e2e;color:#9a9a9a;cursor:pointer;transition:background-color .2s ease,color .2s ease;-webkit-tap-highlight-color:transparent}
+
+html body #jmmix#jmmix .mxc .mxt .mxM[aria-pressed=true]{background:#e5484d;color:#fff}
+html body #jmmix#jmmix .mxc .mxt .mxS[aria-pressed=true]{background:#f5cc2a;color:#1a1a1a}
+html body #jmmix#jmmix .mxc .mxt .mxM:active,html body #jmmix#jmmix .mxc .mxt .mxS:active{scale:.9}
+html body #jmmix#jmmix .mxc.solooff .mxt>svg,html body #jmmix#jmmix .mxc.solooff .mxt>span,html body #jmmix#jmmix .mxc.solooff .mxv{filter:grayscale(1);opacity:.45;transition:filter .25s ease,opacity .25s ease}
+
+html body #jmmix#jmmix .mxc.muted .mxt .mxM{filter:none!important;opacity:1!important}
+/* mixer colours: master red, metronome yellow, piano teal, bass green, drums purple (gradients kept) */
+html body.jmrainbow #jmmix#jmmix .mxc[data-ch=mst]{--ac:#ff4d4d;--ac0:#ff4d4d;--v0:#ff3d9a;--v1:#ff4d4d;--v2:#ff9a1a}
+html body.jmrainbow #jmmix#jmmix .mxc[data-ch=met]{--ac:#f5c62a;--ac0:#f5c62a;--v0:#fff04a;--v1:#f5c62a;--v2:#ff9a1a}
+html body.jmrainbow #jmmix#jmmix .mxc[data-ch=pno]{--ac:#18c4c9;--ac0:#18c4c9;--v0:#2b8cff;--v1:#18c4c9;--v2:#3ddc97}
+html body.jmrainbow #jmmix#jmmix .mxc[data-ch=bas]{--ac:#2fd27a;--ac0:#2fd27a;--v0:#0f9e6a;--v1:#2fd27a;--v2:#b5e83a}
+html body.jmrainbow #jmmix#jmmix .mxc[data-ch=drm]{--ac:#a77bff;--ac0:#a77bff;--v0:#4d7bff;--v1:#a77bff;--v2:#ff5fd2}
+html body.jmrainbow #jmmix#jmmix .mxc[data-ch=mst] .mxt>svg,html body.jmrainbow #jmmix#jmmix .mxc[data-ch=mst] .mxt>svg *{stroke:url(#jmg-mst)!important;color:#ff4d4d!important}
+/* mixer: no volume numbers */
+html body #jmmix#jmmix .mxc .mxv i{display:none!important}
+html body #jmmix#jmmix .mxh b{font-weight:600!important;letter-spacing:.16em!important}
+html body #jmmix#jmmix .mxh{height:auto!important}
+
+/* mixer: a little more air */
+
+html body #jmmix#jmmix .mxc.mxc{gap:15px!important;padding:15px 18px!important}
+
+@media (max-height:700px){html body #jmmix#jmmix .mxb{gap:10px!important}html body #jmmix#jmmix .mxc.mxc{gap:12px!important;padding:12px 16px!important}html body #jmmix#jmmix .mxh{padding:2px 0 6px!important}}
+/* mixer: card stack centred in the space under the title */
+html body #jmmix#jmmix .mxb{justify-content:center!important;min-height:0}
+html body #jmmix#jmmix .mxb{gap:clamp(12px,3vh,28px)!important}
+/* mixer: cards centred in the panel, title centred in the space above them */
+html body #jmmix#jmmix{display:flex!important;flex-direction:column!important}
+html body #jmmix#jmmix .mxh{flex:1 1 0!important;display:flex!important;align-items:center!important;justify-content:center!important;min-height:34px!important;padding:0!important}
+html body #jmmix#jmmix .mxb{flex:0 0 auto!important}
+html body #jmmix#jmmix::after{content:'';min-height:0}
+html body #jmmix#jmmix::after{flex:.65 1 0!important}
+html body #jmmix#jmmix[hidden]{display:none!important}
+html body #jmmix#jmmix .mxc:not(.mxmst) .mxt>svg{cursor:pointer}
+html body main#app > .c-kbd .jmkb .kdot{pointer-events:none}
+html body main#app > .c-kbd .jmkb rect.on{cursor:pointer}
+html body main#app > .c-kbd .jmkb rect.kprs{opacity:.72;transition:opacity .18s ease}
+/* lessons: sticky level title */
+html body #infoov.jmlesov .iob > .jmstk{position:sticky;height:0;z-index:4;margin:0!important;padding:0!important;pointer-events:none}
+html body #infoov.jmlesov .jmstkb{position:absolute;top:0;display:flex;align-items:flex-start;justify-content:center;visibility:hidden;will-change:transform}
+html body #infoov.jmlesov .jmstkb h3{box-sizing:border-box;padding:0 40px!important}
+
+
+html body #infoov.jmlesov .jmstkb[style*="hidden"]{pointer-events:none}
+html body #infoov.jmlesov .jmstkb::after{content:'';position:absolute;left:40px;right:40px;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14) 20%,rgba(255,255,255,.14) 80%,transparent);opacity:0;transition:opacity .25s ease}
+html body #infoov.jmlesov .jmstkb.sc::after{opacity:1}
+/* lessons: the pinned level title is a compact floating pill that sits above the list */
+html body #infoov.jmlesov .jmstkb{background:transparent!important;left:0!important;right:0!important}
+html body #infoov.jmlesov .jmstkb::after{display:none!important}
+html body #infoov.jmlesov .jmpill{display:inline-flex;align-items:center;justify-content:center;padding:7px 24px;border-radius:999px;border:1px solid transparent;background:transparent;transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease,backdrop-filter .25s ease;pointer-events:none}
+html body #infoov.jmlesov .jmstkb .jmpill h3{width:auto!important;padding:0!important;white-space:nowrap}
+html body #infoov.jmlesov .jmstkb.sc .jmpill{background:rgba(34,34,34,.93);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-color:rgba(255,255,255,.09);box-shadow:0 10px 24px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.35);pointer-events:auto}
+html body #infoov.jmlesov .jmstkb{pointer-events:none!important}
+/* lessons: every level title sits in the same pill (also the ones not pinned yet) */
+
+
+html body #infoov.jmlesov .jmstkb .jmpill{background:rgba(34,34,34,.93)!important;-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-color:rgba(255,255,255,.09)!important;box-shadow:0 10px 24px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.35)!important}
+/* Level 1 right under the Lessons line */
+
+html body #infoov#infoov.jmlesov .iob > h3.jmlvh::before{content:''!important;display:block!important;position:absolute!important;inset:-7px -24px!important;width:auto!important;height:auto!important;margin:0!important;border-radius:999px!important;background:rgba(34,34,34,.93)!important;border:1px solid rgba(255,255,255,.09)!important;box-shadow:0 10px 24px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.35)!important;z-index:-1!important;opacity:1!important;transform:none!important}
+html body #infoov#infoov.jmlesov .iob > h3.jmlvh::after{display:none!important}
+/* lessons: rows fade into darkness as they pass under the pinned level title (no overlap) */
+html body #infoov.jmlesov .jmstkb::before{content:'';position:absolute;left:-40px;right:-40px;top:0;z-index:-1;pointer-events:none}
+html body #infoov.jmlesov .jmstkb{z-index:0}
+
+/* fade band always on; each level's lessons start below the fade so nothing is hidden when the page opens */
+html body #infoov.jmlesov .jmstkb::before{opacity:1!important}
+
+html body #infoov.jmlesov .jmstkb::before{bottom:-24px!important;background:linear-gradient(to bottom,#121212 0,#121212 calc(100% - 24px),rgba(18,18,18,0) 100%)!important}
+
+html body #jmmix#jmmix .mxh b{font-size:22px!important}
+/* ===== Jazz Master Compressed ===== */
+/* simple view only: no Simple/Detailed switch */
+html body .jmvsw{display:none!important}
+/* settings tab bar (bottom) */
+html body.jmstb #sett{bottom:calc(64px + env(safe-area-inset-bottom,0px))!important}
+html body #jmstabs{position:fixed;left:0;right:0;bottom:0;z-index:905;display:flex;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#121212;border-top:1px solid rgba(255,255,255,.08);box-sizing:border-box;height:calc(64px + env(safe-area-inset-bottom,0px))}
+html body #jmstabs[hidden]{display:none!important}
+html body #jmstabs button{all:unset;flex:1 1 0;min-width:0;display:grid;place-items:center;border-radius:12px;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:#8e8e8e;cursor:pointer;transition:background-color .2s ease,color .2s ease;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+html body #jmstabs button.on{color:var(--jhl);background:color-mix(in srgb,var(--jhl) 15%,transparent)}
+html body #jmstabs button:active{scale:.95}
+
+/* lessons: chord types only, no level titles */
+html body #infoov#infoov.jmlesov .iob > h3.jmlvh,html body #infoov#infoov.jmlesov .iob > .jmstk{display:none!important}
+html body #infoov#infoov.jmlesov .iob > .jmgrp:not([data-g^="g0."]){display:none!important}
+html body #infoov#infoov.jmlesov .iob > h3.jmlvh + .jmgrp{margin-top:6px!important}
+/* settings tab bar at the top */
+html body.jmstb #sett#sett{top:calc(var(--sat,0px) + 64px)!important;bottom:0!important}
+html body #jmstabs#jmstabs{top:var(--sat,0px);bottom:auto;height:64px;padding:10px 10px 8px;border-top:0;border-bottom:1px solid rgba(255,255,255,.08)}
+/* the header switch is back, now for Metronome / Seconds */
+html body .jmvsw.jmtsw{display:inline-flex!important}
+html body .jmvsw.jmtsw .jmvk.jmvk{background:color-mix(in srgb,var(--jhl) 22%,#2a2a2a)!important;box-shadow:none!important}
+html body .jmvsw.jmtsw button.jmview.jmview svg,html body .jmvsw.jmtsw button.jmview.jmview svg *{color:#8e8e8e!important;stroke:currentColor!important;filter:none!important}
+html body .jmvsw.jmtsw button.jmview.jmview svg circle[fill]{fill:currentColor!important;stroke:none!important}
+
+/* switch icons use the time card's colouring: white body, only the needle (and its weight) / the clock hands in the highlight colour */
+html body .jmvsw.jmtsw button.jmview.jmview[aria-pressed=true] svg,html body .jmvsw.jmtsw button.jmview.jmview[aria-pressed=true] svg *{color:#f1f1f1!important}
+html body .jmvsw.jmtsw button.jmview.jmview[aria-pressed=true] svg path:nth-of-type(2),html body .jmvsw.jmtsw button.jmview.jmview[aria-pressed=true] svg circle[fill]{color:var(--jhl)!important}
+html body .jmvsw.jmtsw button.jmview.jmview[aria-pressed=true] svg path:only-of-type{color:var(--jhl)!important}
+html body .jmvsw.jmtsw.flip button.jmview:first-of-type svg{transform:scaleX(-1)}
+html body .jmvsw.jmtsw .mh{transform-origin:12px 12px;transform-box:view-box}
+html body .jmvsw.jmtsw .mh.spin{animation:clkr linear forwards}
+html body .jmvsw.jmtsw button.jmview.jmview[aria-pressed=true] svg .hh,html body .jmvsw.jmtsw button.jmview.jmview[aria-pressed=true] svg .mh{color:var(--jhl)!important}
+html body .jmvsw.jmtsw button.jmview.jmview svg{width:20px!important;height:20px!important}
+
+/* time card: no mode icon (it's in the header switch) and no speaker (the mixer mutes the metronome) */
+html body main#app .c-time .tcy,html body main#app .c-time .tps{display:none!important}
+/* time card: the three numbers spread out evenly — centred at 20%, 50% and 80% of the card */
+html body main#app #ctime#ctime #kdt#kdt .tbpm.tbpm,html body main#app #ctime#ctime #kdt#kdt .tsec.tsec,html body main#app #ctime#ctime #kdt#kdt .tsig.tsig{right:auto!important;margin:0!important;transform:none!important;translate:-50% -50%!important}
+html body main#app #ctime#ctime #kdt#kdt .tbpm.tbpm{left:20%!important}
+html body main#app #ctime#ctime #kdt#kdt .tsec.tsec{left:50%!important}
+html body main#app #ctime#ctime #kdt#kdt .tsig.tsig{left:80%!important}
+/* switch icons: the needle (and its weight) and the clock hands in rainbow colours */
+html body main#app > .c-top .jmvsw.jmtsw button.jmview.jmview[aria-pressed=true] svg path:nth-of-type(2){stroke:url(#jmrbw)!important}
+html body main#app > .c-top .jmvsw.jmtsw button.jmview.jmview[aria-pressed=true] svg circle[fill]{fill:url(#jmrbw)!important}
+html body main#app > .c-top .jmvsw.jmtsw button.jmview.jmview[aria-pressed=true] svg .hh,html body main#app > .c-top .jmvsw.jmtsw button.jmview.jmview[aria-pressed=true] svg .mh{stroke:url(#jmrbc)!important}
+html body main#app > .c-top .jmvsw.jmtsw button.jmview.jmview[aria-pressed=true] svg .mh{stroke:url(#jmrbm)!important}
+html body main#app > .c-top .jmvsw.jmtsw button.jmview.jmview[aria-pressed=true] svg .hh{stroke:url(#jmrbh)!important}
+/* time card: thin grey dividers between tempo · beat · time signature */
+html body main#app #ctime#ctime #kdt#kdt::before,html body main#app #ctime#ctime #kdt#kdt::after{content:''!important;position:absolute!important;top:23px!important;width:1px!important;height:18px!important;translate:-50% -50%;background:rgba(255,255,255,.16)!important;pointer-events:none;display:block!important}
+
+
+html body main#app #ctime#ctime #kdt#kdt::before{left:39%!important}
+html body main#app #ctime#ctime #kdt#kdt::after{left:61%!important}
+/* Notes settings: both switches (function labels, double accidentals) in simple view too */
+html body.jmsimple #sett#sett .jdt.jdt[data-t=dbl]{display:grid!important}
+/* chord card: more room (taken from the notes card) for key + numeral and the mode row */
+html body.jmsimple main#app{grid-template-rows:44px 50px minmax(150px,1.5fr) minmax(150px,1.2fr) var(--jkbh,96px)!important}
+
+html body main#app > .c-chord > .jmcx{position:absolute!important;display:flex!important;justify-content:center!important;align-items:center!important;gap:10px!important;margin:0!important;padding:0!important;transform:none!important;pointer-events:none}
+html body main#app > .c-chord > .jmcx > .jmck{font:500 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase;color:#9a9a9a!important}
+html body main#app > .c-chord > .jmcx > .jmcn{font:600 17px/1 'Source Serif 4','Times New Roman',serif!important;color:var(--jhl)!important;letter-spacing:.02em!important;padding-left:10px;border-left:1px solid rgba(255,255,255,.16)}
+html body main#app > .c-chord > .jmcx > .jmcn *{font:inherit!important;color:inherit!important;vertical-align:baseline!important}
+html body main#app > .c-chord > .jmcx > .jmcn sup,html body main#app > .c-chord > .jmcx > .jmcn small{font-size:.7em!important;vertical-align:super!important}
+html body main#app > .c-chord > .jmcx.nonum > .jmcn{display:none}
+html body main#app > .c-chord > .jmcm{position:absolute!important;left:14px!important;right:14px!important;top:auto!important;display:flex!important;align-items:center;justify-content:center;margin:0!important;transform:none!important}
+html body main#app > .c-chord > .jmcm > .jmcmn{font:500 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase;white-space:nowrap}
+html body main#app > .c-chord > .jmcm > .jmcmk{min-width:0}
+html body main#app > .c-chord > .jmcm > .jmcmk svg{height:100%;width:auto;max-width:100%;display:block}
+html body main#app > .c-chord > .jmcm > .jmcmk svg .kgap{fill:var(--card,#1d1d1d)}
+/* no "Chord notes" notice on the Chords tab */
+
+html body main#app > .c-chord #sym{translate:0 calc(var(--chex,0px) * -.12)!important}
+/* key line: a thin grey line under it, separating it from the chord symbol */
+
+/* mode: name above its keys */
+html body main#app > .c-chord > .jmcm{flex-direction:column!important;height:auto!important;gap:5px!important;padding-top:8px!important}
+html body main#app > .c-chord > .jmcm > .jmcmk{flex:none!important;height:32px!important;width:auto!important}
+/* no "Chord" / "Notes" titles on the cards */
+html body main#app > .c-chord > .cap,html body main#app > .c-voicing > .cap{display:none!important}
+html body main#app > .c-chord > .jmcx{top:10px!important;bottom:auto!important;left:48px!important;right:48px!important;min-height:22px}
+/* no thin lines in the chord card; mode row a little higher */
+html body main#app > .c-chord > .jmcx{border-bottom:0!important;padding-bottom:0!important}
+html body main#app > .c-chord > .jmcm{border-top:0!important;bottom:20px!important}
+html body main#app > .c-chord > .jmcm > .jmcmn{translate:0 -6px}
+/* Compressed: notes card hugs the staff's largest possible extent (staff kept at its original size); chord card takes the rest */
+html body.jmsimple main#app#app{grid-template-rows:44px 50px minmax(150px,1fr) var(--jnh,220px) var(--jkbh,96px)!important}
+
+/* Compressed: mode title uses the key title's grey */
+html body main#app > .c-chord > .jmcm > .jmcmn{color:#9a9a9a!important}
+/* Compressed: header order — hat, mixer, palette … title … metronome/time switch, reset */
+html body main#app > .c-top > .jmvsw.jmtsw{position:absolute!important;right:auto!important;top:50%!important;translate:0 -50%!important;margin:0!important}
+
+/* Compressed: no "Chord types" label on the lesson rows */
+html body #infoov .jmgh > .jmgs{visibility:hidden!important}
+/* Compressed: live needle colours while playing (set from the progress bar) */
+html body main#app > .c-top .jmvsw.jmtsw.jmlive button.jmview.jmview[aria-pressed=true] svg path:nth-of-type(2),
+html body main#app > .c-top .jmvsw.jmtsw.jmlive button.jmview.jmview[aria-pressed=true] svg .mh,
+html body main#app > .c-top .jmvsw.jmtsw.jmlive button.jmview.jmview[aria-pressed=true] svg .hh{stroke:var(--jmnc)!important}
+html body main#app > .c-top .jmvsw.jmtsw.jmlive button.jmview.jmview[aria-pressed=true] svg circle[fill]{fill:var(--jmnc)!important}
+/* Compressed: lesson rows grow to fill the page; letter centred; ♭/♯ toggle (or ↑) sits just before the opening arrow */
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh{position:relative!important;box-sizing:border-box!important;display:flex!important;align-items:center!important}
+
+
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh > .jmgn{display:contents!important}
+
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh .jmlen,
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh .jmup{margin:0 calc(var(--jmfl,17px)*.55) 0 auto!important;order:5!important;scale:var(--jmsc,1);transform-origin:right center}
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh > .jmgv{order:6!important;font-size:var(--jmfv,20px)!important;margin-left:auto}
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh:has(.jmlen,.jmup) > .jmgv{margin-left:0!important}
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh > :is(.jmgc,.jmgok){order:7}
+html body #infoov.jmlesov .jmgrp.sub[data-g^="g0."] .jmgh{font-size:var(--jmfs,inherit)}
+html body #infoov.jmlesov .jmgrp.sub[data-g^="g0."] > .jmgh .jmgno,html body #infoov.jmlesov .jmgrp[data-g^="g0."] .jmgrp.sub .jmgno{font-size:14px!important}
+html body #infoov.jmlesov .jmgrp[data-g^="g0."] .jmgrp.sub > .jmgh{font-size:14px!important}
+/* Compressed: bigger metronome/time switch and reset icons (to the hat's size) */
+html body main#app > .c-top .jmvsw.jmtsw button.jmview.jmview svg{width:24px!important;height:24px!important}
+html body main#app > .c-top > .jmvsw.jmtsw{height:34px!important}
+html body main#app > .c-top > .jmvsw.jmtsw button.jmview.jmview{min-width:34px!important;height:30px!important}
+html body main#app > .c-top .jmrstb svg{width:24px!important;height:24px!important}
+
+html body #infoov.jmlesov .iob > .jmgrp[data-g^="g0."]:not(.sub){margin-top:var(--jmgp,6px)!important;margin-bottom:var(--jmgp,6px)!important}
+html body #infoov.jmlesov .iob:has(> .jmgrp[data-g^="g0."]){padding-bottom:14px!important}
+/* Compressed: header — every icon the same size and the same box, evenly spaced; title centred in the gap */
+html body main#app > .c-top :is(.jmmixb,.jmpalb,.jmrstb){width:30px!important;height:30px!important}
+html body main#app > .c-top :is(.jmlearn,.jmmixb,.jmpalb,.jmrstb) svg{width:24px!important;height:24px!important}
+html body main#app > .c-top .jmlearn{width:30px!important;min-width:30px!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important}
+html body main#app > .c-top > .cap.jmabout.jmtc{transform:none!important;translate:-50% -50%!important;top:50%!important;margin:0!important;text-align:center!important}
+/* Compressed: the switch's sliding knob matches the bigger icon buttons */
+html body main#app > .c-top > .jmvsw.jmtsw > .jmvk{top:2px!important;left:2px!important;width:34px!important;height:30px!important}
+html body main#app > .c-top > .jmvsw.jmtsw[data-v=detailed] > .jmvk{transform:translateX(34px)!important}
+/* Compressed: Lessons banner without the dividing line; the list starts a little higher */
+html body #infoov.jmlesov .iot{border-bottom:0!important;box-shadow:none!important}
+html body #infoov.jmlesov .iob:has(> .jmgrp[data-g^="g0."]){padding-top:0!important}
+/* Compressed: lesson text set like the chord symbols — same face, normal case, no added tracking */
+html body #infoov.jmlesov .iob :is(.jmgh,.jmgh *,.jmit,.jmit *,.tw,.jmtt,.jmsub,.jmfn,.rn):not(svg):not(svg *){font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;text-transform:uppercase!important;letter-spacing:.04em!important}
+html body #infoov.jmlesov .iob .jmgrp.sub :is(.tw,.jmtt){font-weight:600!important}
+/* Compressed: thin black outline on the lesson key letters, like the chord symbols */
+
+/* Compressed: ALL lesson — rainbow number and arrow */
+html body #infoov.jmlesov .jmgrp[data-g="g0.12"]:not(.sub) > .jmgh > .jmgno{background:linear-gradient(90deg,#ff4d4d,#ffb21e 25%,#2fd27a 50%,#3aa8ff 75%,#c06bff)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+html body #infoov.jmlesov .jmgrp[data-g="g0.12"]:not(.sub) > .jmgh .jmup svg,html body #infoov.jmlesov .jmgrp[data-g="g0.12"]:not(.sub) > .jmgh .jmup svg path{stroke:url(#jmlall)!important}
+html body #infoov.jmlesov .jmgrp[data-g="g0.12"]:not(.sub) > .jmgh > .jmgno{min-width:0!important;width:fit-content!important;flex:none!important}
+/* Compressed: lesson cards hug their contents (height = letter line + small padding) */
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh{height:auto!important;padding-top:4px!important;padding-bottom:4px!important}
+
+/* Compressed: key letter sits right after the lesson number, followed by a grey "CHORDS" */
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh .jmgnt{flex:none!important}
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh > .jmgs{visibility:visible!important;font-size:0!important;flex:none!important;line-height:1!important}
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh > .jmgs::before{content:'CHORDS';font:600 clamp(11px,calc(var(--jmfl,17px)*.45),14px)/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.12em;color:#8e8e8e}
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh > .jmgno{width:auto!important;flex:none!important}
+
+/* Compressed: letters 20% smaller; "CHORDS" centred in the row */
+
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh{min-height:calc(var(--jmfl,17px)*.8*1.18 + 14px)!important}
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh > .jmgs{position:absolute!important;left:50%!important;top:50%!important;translate:-50% -50%!important;margin:0!important}
+/* Compressed: smaller lesson numbers and "CHORDS"; cleaner, modern key letters */
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh > .jmgno{letter-spacing:.02em!important}
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh > .jmgs::before{font-size:calc(clamp(11px,calc(var(--jmfl,17px)*.45),14px)*.8)!important}
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh .jmgnt{text-shadow:0 1px 10px rgba(255,255,255,.08)!important}
+/* Compressed: key letters in the same face as "CHORDS"; numbers 40% bigger */
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh .jmgnt{font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important}
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh > .jmgno{font-size:calc(max(9px,calc(var(--jmfn,12px)*.5))*1.4)!important;min-width:calc(max(9px,calc(var(--jmfn,12px)*.5))*1.4*2.6)!important}
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh :is(.jmgnt,.jmgno){line-height:1!important;display:inline-flex!important;align-items:center!important;align-self:center!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important}
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh > .jmgs{display:flex!important;align-items:center!important;height:auto!important}
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh > .jmgs::before{display:block;line-height:1}
+/* Compressed: key letters in grey */
+
+
+/* Compressed: words and sentences in capitals across the app (chord symbols, numerals and note names keep their case) */
+html body #jmstabs button{text-transform:uppercase!important;letter-spacing:.08em!important}
+html body #jmout .ob:is([data-k=bor],[data-k=tri]) > b{text-transform:uppercase!important;letter-spacing:.04em!important}
+html body #infoov dt{text-transform:uppercase!important;letter-spacing:.04em!important}
+html body #infoov .jmuc{text-transform:uppercase!important;letter-spacing:.03em!important}
+/* the chord-notes notice stays hidden on every screen size */
+
+/* Compressed: key letter light weight, centred between the number and CHORDS */
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh .jmgnt{position:absolute!important;left:var(--jmlx,30%)!important;top:50%!important;translate:-50% -50%!important;margin:0!important;min-width:0!important;font-weight:300!important;letter-spacing:.04em!important}
+/* Compressed: key letters white, a little smaller */
+html body #infoov.jmlesov .jmgrp[data-g^="g0."]:not(.sub) > .jmgh .jmgnt{color:#fff!important;font-size:calc(var(--jmfl,17px)*.8*.88)!important}
+/* Compressed: no ripple ring when a note plays (the note still lights up) */
+html body .nfl .nfr{display:none!important;animation:none!important}
+/* Compressed: a playing note lights up in the highlight colour */
+html body .nfl .nfo,html body .nfl .nflt{fill:var(--jhl,#18c4c9)!important}
+html body .nfl .nfll,html body .nfl .nfla .c2,html body .nfl .nfla .c3{stroke:var(--jhl,#18c4c9)!important}
+html body .nfl .nfla :is(path,ellipse):not(.c2):not(.c3){fill:var(--jhl,#18c4c9)!important}
+/* Compressed: the mode block is tappable (above the chord symbol's box) */
+html body main#app > .c-chord > .jmcm{pointer-events:auto!important;z-index:6!important;cursor:pointer}
+html body main#app > .c-chord > .jmcm *{pointer-events:auto!important}
+/* Compressed: eye button and its "Show" window */
+html body main#app .ic.pw svg.jmeye .sl{display:none}
+html body main#app .ic.pw.jmpart svg.jmeye .sl{display:inline}
+html body main#app .ic.pw.jmeyeon{color:var(--jhl,#18c4c9)!important}
+#jmeyep{position:absolute;inset:0;z-index:20;border-radius:inherit;background:#1d1d1f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);display:flex;flex-direction:column;padding:12px 14px 10px;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#jmeyep[hidden]{display:none!important}
+html body main#app > :is(.c-chord,.c-voicing) > .ic.pw.jmeyeon{position:relative;z-index:30!important}
+#jmeyep .jmel{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;min-height:0}
+#jmeyep .jmeh{font:600 11px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8e8e8e;text-align:center;padding:9px 0 6px}
+#jmeyep .jmer{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:6px 10px;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#jmeyep .jmer:active{background:rgba(255,255,255,.05)}
+#jmeyep .jmer span{font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#f1f1f1}
+#jmeyep .jmer[aria-pressed=false] span{color:#7a7a7a}
+#jmeyep .jmsw{position:relative;width:34px;height:20px;border-radius:999px;background:#3a3a3c;transition:background .2s;flex:none}
+#jmeyep .jmsw b{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .22s cubic-bezier(.3,.8,.3,1)}
+#jmeyep .jmer[aria-pressed=true] .jmsw{background:var(--jhl,#18c4c9)}
+#jmeyep .jmer[aria-pressed=true] .jmsw b{transform:translateX(14px)}
+/* what each switch hides (space is kept so nothing jumps) */
+/* key or degree hidden: the other one centres on its own (no divider) */
+html body.jmh-key main#app > .c-chord .jmcx .jmck{display:none!important}
+html body.jmh-deg main#app > .c-chord .jmcx .jmcn{display:none!important}
+html body.jmh-key main#app > .c-chord .jmcx .jmcn{border-left:0!important;padding-left:0!important;margin-left:0!important}
+html body.jmh-deg main#app > .c-chord .jmcx .jmck{padding-right:0!important;margin-right:0!important}
+html body.jmh-key.jmh-deg main#app > .c-chord .jmcx{visibility:hidden}
+html body.jmh-sym main#app > .c-chord #sym{visibility:hidden}
+html body.jmh-mode main#app > .c-chord .jmcmn{visibility:hidden}
+html body.jmh-modek main#app > .c-chord .jmcmk{visibility:hidden}
+html body.jmh-notes main#app #svg :is(ellipse.jno,ellipse.nh,ellipse.n,ellipse.h,g[data-nx],line.jled,path.h2,path.h3,path.c2,path.c3,.nfl,.tmpacc){visibility:hidden}
+html body.jmh-lab main#app #svg :is(rect.vtbg,text.vtl){visibility:hidden}
+html body main#app > .c-kbd > .ic.pw.jmeyeon{position:absolute;z-index:30!important}
+#jmeyep .jmel:only-child{}
+html body main#app > .c-kbd > #jmeyep .jmeh{padding-top:4px}
+/* Compressed: key signature switch shown on the notes settings page; with notes and labels both hidden the notes card is empty */
+html body.jmsimple #sett#sett .jdt.jdt[data-t=ksig]{display:grid!important}
+html body.jmh-nstaff main#app #svg{visibility:hidden!important}
+html body.jmh-nstaff main#app #svg *{visibility:hidden!important}
+html body.jmsimple #sett#sett .jdt.jdt[data-t=fnum]{display:none!important}
+/* Compressed: notes settings page without the preview chord and staff (only close and book buttons remain) */
+html body[data-sopen=voicing] #sett #vvis .vvs,html body[data-sopen=voicing] #sett #vvis .vvh{display:none!important}
+
+
+
+/* Compressed: keyboard settings open as an in-card panel, like the eye */
+
+
+
+
+
+
+
+
+
+
+
+
+
+html body main#app > .c-kbd > .jmkst.jmkon{position:absolute;z-index:30!important;color:var(--jhl,#18c4c9)!important}
+
+
+
+/* thin grey divider between Colour and Dots */
+
+
+
+/* Compressed: notes card settings as an in-card panel */
+#jmvpop{position:absolute;inset:0;z-index:20;border-radius:inherit;background:#1d1d1f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);display:flex;flex-direction:column;padding:12px 14px 10px;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#jmvpop[hidden]{display:none!important}
+#jmvpop .jmel{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;min-height:0}
+#jmvpop .jmeh{font:600 11px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8e8e8e;text-align:center;padding:9px 0 6px}
+#jmvpop .jmer{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:6px 10px;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#jmvpop .jmer:active{background:rgba(255,255,255,.05)}
+#jmvpop .jmer span{font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#f1f1f1}
+#jmvpop .jmer[aria-pressed=false] span{color:#7a7a7a}
+#jmvpop .jmsw{position:relative;width:34px;height:20px;border-radius:999px;background:#3a3a3c;transition:background .2s;flex:none}
+#jmvpop .jmsw b{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .22s cubic-bezier(.3,.8,.3,1)}
+#jmvpop .jmer[aria-pressed=true] .jmsw{background:var(--jhl,#18c4c9)}
+#jmvpop .jmer[aria-pressed=true] .jmsw b{transform:translateX(14px)}
+#jmvpop .jmel:only-child{}
+html body main#app > .c-voicing > .jmvst.jmkon{z-index:30!important;color:var(--jhl,#18c4c9)!important}
+html body.jmsimple main#app > .c-voicing.c-voicing > .jmvst.st.jmkon{z-index:30!important;color:var(--jhl,#18c4c9)!important}
+/* Compressed: modern segmented control for Key / Chords / Modes */
+html body #jmstabs#jmstabs#jmstabs{display:grid!important;grid-template-columns:repeat(3,1fr);gap:0!important;border-bottom:0!important;background:#121212!important}
+html body #jmstabs#jmstabs#jmstabs::after{content:"";position:absolute;background:#1c1c1e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);z-index:0;pointer-events:none}
+html body #jmstabs#jmstabs#jmstabs::before{content:"";position:absolute;background:#3a3a3c;box-shadow:0 2px 8px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);transform:translateX(calc(var(--ti,0)*100%));transition:transform .32s cubic-bezier(.3,1.25,.5,1);z-index:1;pointer-events:none}
+html body #jmstabs#jmstabs#jmstabs button{position:relative;z-index:2;background:transparent!important;box-shadow:none!important;border-radius:10px!important;color:#8e8e93!important;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.1em!important;transition:color .2s}
+html body #jmstabs#jmstabs#jmstabs button.on{background:transparent!important}
+/* Compressed: "Outside the key" as separate rounded tiles; a selected tile gets a thin highlight outline instead of a tinted fill */
+html body #sett#sett #jmout .og{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important;border:0!important;background:none!important}
+html body #sett#sett #jmout .og::before,html body #sett#sett #jmout .og::after{display:none!important}
+html body #sett#sett #jmout .og .ob.ob,html body #sett#sett #jmout .og .ob.ob:nth-child(-n+3){position:relative;border:0!important;border-radius:14px!important;background:#262628!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important;padding:10px 12px!important;transition:box-shadow .2s}
+html body #sett#sett #jmout .og .ob.ob::before{display:none!important}
+html body #sett#sett #jmout .og .ob.ob:is(.on,[aria-pressed=true]){background:#262628!important;box-shadow:inset 0 0 0 1.5px var(--jhl,#18c4c9)!important}
+html body #sett#sett #jmout .og .ob.ob:is(.on,[aria-pressed=true]) b{color:var(--jhl,#18c4c9)!important}
+html body #sett#sett #jmout .og .ob.ob:is(.on,[aria-pressed=true])::after{content:"";position:absolute;top:10px;right:10px;width:6px;height:6px;border-radius:50%;background:var(--jhl,#18c4c9)}
+html body #sett#sett #jmout .og .ob.ob{padding-top:calc(10px + var(--jmtx,0px))!important;padding-bottom:calc(10px + var(--jmtx,0px))!important}
+/* Compressed: Modes page — close and book icons match the other pages; the card ends right after Whole tone */
+html body #sett#sett #pm .jmx,html body #sett#sett #pm .pmq{width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;display:grid!important;place-items:center!important}
+html body #sett#sett #pm .jmx svg,html body #sett#sett #pm .gh .pmq svg{width:20px!important;height:20px!important}
+html body #sett#sett #pm#pm{height:auto!important;min-height:0!important;flex:none!important;padding-bottom:12px!important}
+html body #jmstabs#jmstabs#jmstabs[hidden]{display:none!important}
+/* Compressed: settings pages use the main screen's spacing — 8px edges, 8px between cards, same 18px corners, tab bar the height of the top card */
+html body.jmstb #sett#sett#sett{top:calc(var(--sat,0px) + 48px)!important}
+html body #jmstabs#jmstabs#jmstabs{height:48px!important;padding:8px 12px 0!important;box-sizing:border-box!important;align-items:stretch}
+html body #jmstabs#jmstabs#jmstabs::after{left:8px;right:8px;top:4px;bottom:0;border-radius:18px}
+html body #jmstabs#jmstabs#jmstabs::before{top:8px;bottom:4px;left:12px;width:calc((100% - 24px)/3);border-radius:14px}
+html body #jmstabs#jmstabs#jmstabs button{height:auto!important;margin-bottom:4px!important}
+html body #sett#sett#sett .shb{padding:8px 8px 8px!important}
+html body #sett#sett#sett .shb :is(.cmp,#kw){margin-left:0!important;margin-right:0!important;border-radius:18px!important}
+html body #sett#sett#sett .shb :is(#p1,#p2,#p3,#p4){gap:8px!important;padding-top:0!important;margin-top:0!important}
+html body #sett#sett#sett .shb :is(#p1,#p2,#p3,#p4) > :is(.cmp,#kw){margin-top:0!important;margin-bottom:0!important}
+html body #sett#sett#sett #p3 #kw#kw,html body #sett#sett#sett #p3 #kw#kw.cmp{border-radius:18px!important}
+html body #sett#sett#sett .shb > #pm#pm{margin-top:0!important}
+html body #sett#sett#sett #p3 > #kw#kw{margin-bottom:8px!important}
+html body #sett#sett#sett #p3 > .gh.gr{margin-top:0px!important}
+html body[data-sctx] #sett#sett#sett #p3 > .gh.gr{margin:0!important;border-radius:18px 18px 0 0!important}
+html body[data-sctx] #sett#sett#sett #p3 > #kw#kw{margin:0 0 8px!important;border-radius:0 0 18px 18px!important}
+html body[data-sctx] #sett#sett#sett #p3 #jmout#jmout{margin:0!important;border-radius:18px!important}
+html body[data-sctx] #sett#sett#sett#sett #p3#p3 > .gh.gr{margin:0 0 -52px!important}
+html body[data-sctx] #sett#sett#sett#sett #p3#p3 > #kw#kw{margin:0!important}
+html body[data-sctx] #sett#sett#sett#sett #p3#p3{padding-top:0!important}
+html body[data-sctx] #sett#sett#sett#sett #p3#p3 > #kw#kw{border-radius:18px!important}
+/* Compressed: compact bottom keyboard (flatter, like the mode keyboard) */
+html body:is(.jmsimple,:not(.jmsimple)) main#app#app > .c-kbd .jmkb.jmkb{aspect-ratio:14/2.05!important}
+/* Compressed: keyboard highlights in a slightly deeper, bluer teal (follows the highlight colour), bottom keyboard and mode keyboard alike */
+html body{--jmkh:#15a9bb}
+html body main#app .c-kbd .jmkb svg rect.on{fill:var(--jmkh)!important}
+html body main#app .c-kbd .jmkb svg .kfade rect{fill:var(--jmkh)!important}
+html body main#app .c-chord .jmcmk svg rect.jgB,html body main#app .c-chord .jmcmk svg rect.kfl{fill:var(--jmkh)!important}
+/* Compressed: MA/MI and Δ read in black when switched on */
+/* Compressed: play lights green while playing, stop lights red while stopped */
+html body main#app #tp#tp#tp #btn,html body main#app #tp#tp#tp #stp{transition:color .25s ease}
+html body main#app #tp#tp#tp #btn.act{color:#3dcf6c!important}
+html body main#app #tp#tp#tp #stp.act{color:#ff4f4f!important}
+/* Compressed: explanations (About and every book pop-up) in a quieter, professional type — small capitals, even spacing, clear hierarchy */
+html body #infoov:not(.jmlesov) .iot b{font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:#f1f1f1!important}
+html body #infoov:not(.jmlesov) .iob{font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important}
+html body #infoov:not(.jmlesov) .iob h3{font:600 10.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.18em!important;text-transform:uppercase!important;color:var(--jhl,#18c4c9)!important;margin:22px 0 8px!important;padding:0 0 6px!important;border-bottom:1px solid rgba(255,255,255,.08)!important}
+html body #infoov:not(.jmlesov) .iob h3:first-child{margin-top:4px!important}
+html body #infoov:not(.jmlesov) .iob dt{font:600 11px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#f1f1f1!important;margin:12px 0 4px!important}
+html body #infoov:not(.jmlesov) .iob :is(dd,p,li){font:400 11.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif!important;color:#a9a9ad!important;margin:0 0 6px!important}
+html body #infoov:not(.jmlesov) .iob :is(dd,p,li).jmuc{letter-spacing:.06em!important}
+/* About: starts at the copyright notice */
+html body #infoov.jmabt .iob .jmpre{display:none!important}
+html body #infoov .ioc:focus,html body #infoov .ioc:focus-visible{outline:none!important}
+/* Compressed: the keyboard card is merged into the notes card — one surface, one eye and one settings button */
+html body main#app#app > .c-voicing.c-voicing{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}
+html body main#app#app > .c-kbd.c-kbd{margin-top:-8px!important;border-top-left-radius:0!important;border-top-right-radius:0!important}
+html body main#app#app > .c-kbd > :is(.jmkpw,.jmkst){display:none!important}
+html body main#app#app > .c-voicing:has(#jmeyep:not([hidden]),#jmvpop:not([hidden])){z-index:6!important;position:relative}
+html body main#app#app > .c-voicing > :is(#jmeyep,#jmvpop){bottom:calc(-1 * var(--jkbh,96px))!important;border-radius:18px!important}
+/* Compressed: the keyboard spans the merged notes card (14px in from each side) */
+html body:is(.jmsimple,:not(.jmsimple)) main#app#app > .c-kbd .jmkb.jmkb{left:14px!important;right:14px!important;max-height:calc(100% - 10px)!important}
+/* MA/MI and Δ: crisp, no soft shadow */
+html body #sett#sett#sett #xwh .jzb,html body #sett#sett#sett #xwh .jzb *{text-shadow:none!important;filter:none!important;box-shadow:none!important}
+html body[data-sopen=chord] #sett#sett#sett #p1 #tower :is(.twb,.tws,.twln){height:var(--jmtwh,86px)!important}
+/* Force chord: buttons press in and spring back */
+html body #sett#sett #rtc .rtb{transition:scale .18s cubic-bezier(.3,1.5,.5,1),background-color .2s,color .2s!important}
+html body #sett#sett #rtc .rtb:active{scale:.86!important}
+html body #sett#sett #rtc .rtb.jmpop{animation:jmrtpop .34s cubic-bezier(.3,1.5,.5,1)}
+@keyframes jmrtpop{0%{scale:.86}60%{scale:1.08}100%{scale:1}}
+html body[data-sopen=chord] #sett#sett#sett #p1 #tower#tower{padding-top:6px!important}
+html body[data-sopen=chord] #sett#sett#sett #p1 #tower#tower > .twb{align-self:stretch!important;flex:none!important}
+html body[data-sopen=chord] #sett#sett#sett #p1 #tower#tower > .twb{position:absolute!important;left:10px!important;right:10px!important;width:auto!important;top:var(--jmtwm,22px)!important;margin:0!important}
+html body[data-sopen=chord] #sett#sett#sett #p1 #tower#tower{min-height:114px;position:relative!important;overflow:hidden}
+/* Compressed: the magnifier bubble on a switched-off chord is just an outline in the chord's colour, so the grey symbol stays readable */
+html body #sett#sett#sett #xwh .xmp.xmp.jmoff{background:transparent!important;background-color:transparent!important;box-shadow:inset 0 0 0 2px var(--ac,#18c4c9)!important}
+html body #sett#sett#sett #xwh .xmg .xwi.cur:not(.inp),html body #sett#sett#sett #xwh .xmg .xwi.cur:not(.inp) *{color:#9a9a9a!important;-webkit-text-fill-color:#9a9a9a!important}
+/* Compressed: cube, MA/MI and Δ use a deeper shade of the highlight when on */
+/* Compressed: cube, MA/MI and Δ — no circle; when on, the symbol itself takes the highlight colour */
+html body #sett#sett#sett #xwh .gh .cubeb,html body #sett#sett#sett #xwh .gh .cubeb.on,html body #sett#sett#sett .jzb,html body #sett#sett#sett .jzb.on{background:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important}
+html body #sett#sett#sett #xwh .gh .cubeb.on,html body #sett#sett#sett #xwh .gh .cubeb.on *,html body #sett#sett#sett .jzb.on,html body #sett#sett#sett .jzb.on *{color:var(--jhlS,#16b3b8)!important;-webkit-text-fill-color:var(--jhlS,#16b3b8)!important}
+html body #sett#sett#sett #xwh .gh .cubeb.on svg *{stroke:var(--jhlS,#16b3b8)!important}
+html body #sett#sett#sett #xwh .gh .cubeb:not(.on),html body #sett#sett#sett #xwh .gh .cubeb:not(.on) *{color:#f1f1f1!important;-webkit-text-fill-color:#f1f1f1!important}
+/* Compressed: chord-types reset — the icon spins, with no glowing circle around it */
+html body #sett#sett#sett #xwh .xrs.xrs::after,html body #sett#sett#sett #xwh .xrs.xrs::before{display:none!important;animation:none!important}
+html body #sett#sett#sett #xwh .xrs.xrs{animation:none!important;background:transparent!important;box-shadow:none!important;outline:none!important}
+html body #sett#sett#sett #xwh .xrs.xrs.flash svg{animation:jmrspin .55s cubic-bezier(.3,1.1,.5,1)}
+@keyframes jmrspin{from{rotate:0deg}to{rotate:-360deg}}
+html body #sett#sett#sett #xwh .xrs.xrs,html body #sett#sett#sett #xwh .xrs.xrs.flash{border-color:transparent!important}
+html body #sett#sett#sett #xwh .gh .cubeb.on svg circle{fill:var(--jhlS,#16b3b8)!important}
+html body #sett#sett#sett #xwh .gh .cubeb:not(.on) svg circle{fill:#f1f1f1!important}
+/* Compressed: no book button on the Outside the key card */
+html body #sett#sett#sett #jmout .gh .jmbook,html body #sett#sett#sett #jmout .gh .oq{display:none!important}
+/* Compressed: thinner mixer volume lines */
+html body #jmmix#jmmix#jmmix .mxc .mxv input[type=range]{height:4px!important;border-radius:2px!important}
+/* Compressed: mixer icon tiles on a neutral dark tile (icons keep their colours) */
+html body #jmmix#jmmix#jmmix .mxc .mxt > svg{background:#161616!important;background-color:#161616!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important}
+/* Compressed: a faint grey worn-paper / brush-stroke texture on cards and settings panels (Ape Out-style) */
+html body main#app > .card,
+html body #sett#sett#sett .shb :is(.cmp,#kw,#jmout),
+html body #jmmix#jmmix .mxc,
+html body :is(#jmeyep,#jmvpop,#jmkpop),
+html body #jmstabs#jmstabs#jmstabs::after{background-image:url(../img/paper.png)!important;background-size:420px 420px!important;background-repeat:repeat!important}
+/* Compressed: Force chord header laid out like the Chord Types header (control left, title beside it, same type) */
+html body #sett#sett#sett #rtc .rth{justify-content:flex-start!important;min-height:36px!important;gap:0!important}
+html body #sett#sett#sett #rtc .rth>b{position:static!important;transform:none!important;margin:0 0 0 58px!important;text-align:left!important;flex:0 0 auto!important}
+html body #sett#sett#sett #rtc .rth>.rqw{margin-left:auto!important}
+/* Compressed: an active main mode shows in the highlight colour; greyed ones can be tapped to bring them back */
+
+html body #sett#sett#sett #pm .pmrr.rep .pmrl{cursor:pointer}
+html body #sett#sett#sett #pm .pmrl.jmpopx{animation:jmpop .32s cubic-bezier(.34,1.5,.55,1)}
+/* Compressed: the open settings tab's title is in the highlight colour */
+html body #jmstabs#jmstabs#jmstabs button.on{color:var(--jhl)!important}
+/* Compressed: brushed, worn texture on lit keys (an SVG filter, so it works over any highlight colour) */
+html body.jmb main#app#app .c-kbd.c-kbd .jmkb.jmkb svg rect.on,html body main#app#app .c-kbd.c-kbd .jmkb.jmkb svg rect.on,html body main#app#app .c-kbd.c-kbd .jmkb.jmkb svg .kfade rect{filter:url(#jmkf)!important}
+html body main#app#app .c-chord.c-chord .jmcmk svg rect.jgB,html body main#app#app .c-chord.c-chord .jmcmk svg rect.kfl{filter:url(#jmkf2)!important}
+/* Compressed: lessons redesign — rows are app cards (same surface + texture), a thin spectrum spine marks each lesson,
+   and an open lesson becomes one card: header on top, sub-lessons listed inside it with hairlines and their tick boxes inside */
+html body #infoov.jmlesov .jmgrp>.jmgh{background:#1d1d1d url(../img/paper.png) repeat!important;background-size:420px 420px!important;box-shadow:inset 3px 0 0 var(--jlc,#888)!important;border-radius:12px!important;transition:border-radius .2s ease,transform .15s ease!important}
+html body #infoov.jmlesov .jmgrp>.jmgh:active{transform:scale(.985)}
+html body #infoov.jmlesov .jmgrp.open>.jmgh{border-radius:12px 12px 0 0!important}
+html body #infoov.jmlesov .jmgrp.open>.jmgb{background:#191919 url(../img/paper.png) repeat!important;background-size:420px 420px!important;box-shadow:inset 3px 0 0 var(--jlc,#888)!important;border-radius:0 0 12px 12px!important;padding:2px 0 6px 0!important;border-top:1px solid rgba(255,255,255,.06)}
+html body #infoov.jmlesov .jmgrp.open>.jmgb>.jmrow{background:transparent!important;border-radius:0!important;margin:0 0 0 0!important;padding-right:52px!important;box-shadow:none!important}
+html body #infoov.jmlesov .jmgrp.open>.jmgb>.jmrow+.jmrow{border-top:1px solid rgba(255,255,255,.06)!important}
+html body #infoov.jmlesov .jmgrp.open>.jmgb>.jmrow:active{background:rgba(255,255,255,.04)!important}
+html body #infoov.jmlesov .jmgrp>.jmgb>.jmrow .jmtt{font-weight:400!important;color:#e6e6e6!important}
+html body #infoov.jmlesov .jmgrp>.jmgb>.jmrow .jmck{right:14px!important;top:50%!important;transform:translateY(-50%)!important;width:22px!important;height:22px!important;border-radius:6px!important;border:1.5px solid #555!important}
+html body #infoov.jmlesov .jmgrp>.jmgb>.jmrow .jmck[aria-checked=true]{background:var(--jlc)!important;border-color:var(--jlc)!important}
+/* Compressed: mode keyboard lights in exactly the bottom keyboard's colour (incl. rainbow palette) */
+html body.jmrainbow main#app#app#app .c-chord.c-chord.c-chord .jmcmk.jmcmk.jmcmk svg rect.jgB,html body.jmrainbow main#app#app#app .c-chord.c-chord.c-chord .jmcmk.jmcmk.jmcmk svg rect.kfl{fill:var(--jhl2)!important}
+/* Compressed: master M sits in line with the other channels' M buttons */
+html body #jmmix#jmmix .mxmst .mxM{margin-right:0!important}
+/* Compressed: the chord-types "select everything" control is a colourful tick box instead of the dice */
+html body #sett#sett#sett #xwh .gh.gr .cubeb{background:transparent!important;border:0!important;box-shadow:none!important;width:32px!important;min-width:32px!important;display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;padding:0!important;position:relative}
+html body #sett#sett#sett #xwh .gh.gr .cubeb svg{display:none!important}
+html body #sett#sett#sett #xwh .gh.gr .cubeb::before{content:'';display:block;width:20px;height:20px;box-sizing:border-box;border-radius:6px;border:1.5px solid transparent;background:linear-gradient(#1d1d1d,#1d1d1d) padding-box,linear-gradient(135deg,#ff5a5a,#ffa53d,#ffe04d,#4fdc7c,#22c8c8,#4d86ff,#a46bff,#ff5fd0) border-box;transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
+html body #sett#sett#sett #xwh .gh.gr .cubeb.on::before{background:linear-gradient(135deg,#ff5a5a,#ffa53d,#ffe04d,#4fdc7c,#22c8c8,#4d86ff,#a46bff,#ff5fd0) border-box;border-color:transparent}
+html body #sett#sett#sett #xwh .gh.gr .cubeb.on::after{content:'';position:absolute;left:3px;top:50%;width:14px;height:14px;transform:translateY(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
+html body #sett#sett#sett #xwh .gh.gr .cubeb:active::before{transform:scale(.88)}
+/* Compressed: hide-everything button in the eye panel, and the X eye on a card whose contents are all hidden */
+html body #jmeyep .jmeall{all:unset;position:absolute;top:10px;right:10px;place-items:center;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent;transition:color .2s,transform .15s}
+html body #jmeyep .jmeall svg{width:24px;height:24px}
+html body #jmeyep .jmeall.on{color:var(--jhl)}
+
+html body main#app .ic.pw svg.jmeye .xo{display:none}
+html body main#app .ic.pw.jmalloff svg.jmeye .xo{display:inline}
+html body main#app .ic.pw.jmalloff svg.jmeye .sl,html body main#app .ic.pw.jmalloff svg.jmeye circle{display:none!important}
+/* Compressed: "no chords selected" — play button shake and a note pointing to the chord settings */
+@keyframes jmshake{0%,100%{transform:translateX(0)}15%{transform:translateX(-6px)}30%{transform:translateX(5px)}45%{transform:translateX(-4px)}60%{transform:translateX(3px)}75%{transform:translateX(-2px)}}
+html body #btn.jmshake{animation:jmshake .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes jmnudge{0%,100%{transform:scale(1)}40%{transform:scale(1.22)}70%{transform:scale(.95)}}
+html body main#app .c-chord .ic.st.jmnudge svg{animation:jmnudge .55s ease-out 2}
+#jmnochd{position:fixed;z-index:9000;pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity .2s ease,transform .2s ease;background:#262626;border:1px solid var(--jhl,#18c4c9);color:#f1f1f1;border-radius:10px;padding:8px 12px;font:600 11px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.45);-webkit-user-select:none;user-select:none}
+#jmnochd.on{opacity:1;transform:none;pointer-events:auto;cursor:pointer}
+#jmnochd i{position:absolute;top:-6px;right:var(--ax,12px);width:10px;height:10px;background:#262626;border-left:1px solid var(--jhl,#18c4c9);border-top:1px solid var(--jhl,#18c4c9);transform:rotate(45deg)}
+/* Compressed: Chord types and Force chord titles a little bigger; Force chord card laid out on the same grid as Chord types */
+html body #sett#sett#sett #xwh .gh.gr>b,html body #sett#sett#sett #xwh .gh.gr b:not(.jmx){font-size:14px!important;letter-spacing:.7px!important}
+html body #sett#sett#sett #rtc .rth>b{font-size:14px!important;letter-spacing:.7px!important;margin-left:62px!important}
+html body #sett#sett#sett #rtc{padding:6px 10px 12px!important}
+html body #sett#sett#sett #rtc .rth{padding:0!important;margin:0!important}
+html body #sett#sett#sett #rtc .rtg{margin-top:12px!important}
+html body #sett#sett#sett #xwh{padding-bottom:8px!important}
+/* Compressed: LESSONS title 25% bigger */
+html body #infoov.jmlesov .iot>b{font-size:16.25px!important;letter-spacing:2.28px!important}
+/* Compressed consistency pass */
+/* settings card titles: one size, weight, spacing and grey everywhere */
+html body #sett#sett#sett .kwt,html body #sett#sett#sett #pm .pmh>b,html body #sett#sett#sett #xwh .gh.gr>b,html body #sett#sett#sett #rtc .rth>b{font-size:14px!important;font-weight:600!important;letter-spacing:.7px!important;color:#989898!important;fill:#989898!important}
+/* full-page titles (Lessons, Mixer) match */
+html body #jmmix#jmmix .mxh>b{color:#8e8e8e!important}
+/* card corner buttons: same box, same inset, same icon size and colour on both cards */
+html body main#app > .c-voicing > .ic.jmvst{right:8px!important;top:8px!important;width:25px!important;height:25px!important;translate:-2px -3px}
+html body main#app > .c-voicing > .ic.jmvst svg{width:20px!important;height:20px!important}
+html body main#app > .card > .ic.pw{color:#f1f1f1!important}
+/* card titles sit level with their close / book buttons */
+html body #sett#sett#sett #pm .pmh>b{translate:0 4px}
+html body #sett#sett#sett .kwt{position:relative;top:-5px}
+/* the hide-everything control is now a master switch above the item switches */
+html body #jmeyep .jmeall{width:auto!important;height:auto!important;display:block!important;transform:translateY(-50%)!important;color:inherit!important}
+html body #jmeyep .jmeall:active{transform:translateY(-50%) scale(.94)!important}
+html body #jmeyep .jmeall[aria-pressed=true] .jmsw{background:var(--jhl,#18c4c9)}
+html body #jmeyep .jmeall[aria-pressed=true] .jmsw b{transform:translateX(14px)}
+html body #jmeyep .jmeall .jmsw{display:block!important}
+/* Compressed: colourful Modes page — each mode in its spectrum colour, a chosen scale filled with that colour */
+html body #sett#sett#sett #pm .pmrr:not(.rep) .pmrl{color:var(--jmc,var(--jhl))!important}
+html body #sett#sett#sett #pm .pmrr .pms.on{background:var(--jmc,var(--jhl))!important;border-color:var(--jmc,var(--jhl))!important;color:#121212!important}
+html body #sett#sett#sett #pm .pmrr .pms.on i{color:#121212!important;opacity:.75}
+/* Compressed: while the Show window is open its eye becomes an X (tap to close); closed, it goes back to its eye */
+html body main#app .ic.pw svg.jmeye .xc{display:none}
+html body main#app .ic.pw.jmeyeon svg.jmeye > *:not(.xc){display:none!important}
+html body main#app .ic.pw.jmeyeon svg.jmeye .xc{display:inline!important}
+/* Compressed: mixer — S on the left, M on the right; bigger title */
+html body #jmmix#jmmix .mxt .mxS{order:1}
+html body #jmmix#jmmix .mxt .mxM{order:2}
+html body #jmmix#jmmix .mxh>b{font-size:20px!important;letter-spacing:3px!important}
+html body #jmmix#jmmix .mxc .mxt .mxS{margin-left:0!important}
+html body #jmmix#jmmix .mxc:not(.mxmst) .mxt .mxM{margin-left:-6px!important}
+/* Compressed: mixer — the panel carries the texture, the instrument cards are plain grey */
+html body #jmmix#jmmix{background-color:#1d1d1d!important;background-image:url(../img/paper.png)!important;background-size:420px 420px!important;background-repeat:repeat!important}
+html body #jmmix#jmmix .mxc{background-image:none!important;background-color:#262626!important}
+/* Compressed: one fixed layer — the keyboards switch to the new chord in the same frame as everything else */
+html body .kfade.in{animation:none!important}
+html body .kfade.out{display:none!important}
+/* Compressed: the tempo card and the header metronome/clock switch each get their own steady layer on iPhone,
+   so the per-beat updates (bar segments, needle) don't make the numbers around them redraw and flicker */
+html body main#app#app .card.c-time #kdt :is(.tbpm,.tsig,.tsec){font:300 15.5px/1 'JMNum',ui-rounded,-apple-system,system-ui,sans-serif!important;letter-spacing:.04em;line-height:1!important;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+
+/* restored: tempo / seconds / time-signature picker rules (the picker was wrongly treated as unused in the clean-up) */
+html body main#app #tp#tp #btn,html body main#app #tp#tp #stp,html body.jmrainbow main#app #tp#tp #btn.act,html body.jmrainbow main#app #tp#tp #btn.lit,html body.jmrainbow main#app #tp#tp #stp.act,html body.jmrainbow main#app #tp#tp #stp.lit,html body main#app #tp#tp #btn.act,html body main#app #tp#tp #stp.act{color:#f1f1f1!important}
+html body.jmrainbow main#app #tp#tp #btn svg path,html body.jmrainbow main#app #tp#tp #stp svg rect,html body main#app #tp#tp #btn svg path,html body main#app #tp#tp #stp svg rect{fill:currentColor!important;stroke:currentColor}
+html body.jmrainbow main#app #tp#tp #btn.act svg path,html body.jmrainbow main#app #tp#tp #btn.lit svg path,html body.jmrainbow main#app #tp#tp #stp.act svg rect,html body.jmrainbow main#app #tp#tp #stp.lit svg rect{fill:currentColor!important;stroke:currentColor!important}
+html body.jmrainbow #spm#spm button.cur{background-color:transparent!important;background-image:linear-gradient(90deg,#ff4d4d,#ffb21e,#e8e23a,#2fd27a,#18c4c9,#3aa8ff,#a07bff,#ff5fa8,#ff4d4d,#ffb21e,#e8e23a)!important;background-size:400% 100%!important;animation:jmspec 14s linear infinite alternate!important;color:#121212!important}
+@media (prefers-reduced-motion:reduce){html body.jmrainbow #spm#spm button.cur{animation:none!important;background-size:100% 100%!important}}
+html body.jmrainbow #spm.tmp2 .c1 button:nth-child(1){--rc:#a07bff;--rc2:color-mix(in oklab,#a07bff 70%,#7d8cff)}
+html body.jmrainbow #spm.tmp2:has(.c1 button.cur:nth-child(1)) .band{border-color:#a07bff!important;background:color-mix(in srgb,#a07bff 18%,transparent)!important}
+html body.jmrainbow #spm.tmp2 .c1 button:nth-child(2){--rc:#7d8cff;--rc2:color-mix(in oklab,#7d8cff 70%,#3aa8ff)}
+html body.jmrainbow #spm.tmp2:has(.c1 button.cur:nth-child(2)) .band{border-color:#7d8cff!important;background:color-mix(in srgb,#7d8cff 18%,transparent)!important}
+html body.jmrainbow #spm.tmp2 .c1 button:nth-child(3){--rc:#3aa8ff;--rc2:color-mix(in oklab,#3aa8ff 70%,#18c4c9)}
+html body.jmrainbow #spm.tmp2:has(.c1 button.cur:nth-child(3)) .band{border-color:#3aa8ff!important;background:color-mix(in srgb,#3aa8ff 18%,transparent)!important}
+html body.jmrainbow #spm.tmp2 .c1 button:nth-child(4){--rc:#18c4c9;--rc2:color-mix(in oklab,#18c4c9 70%,#2fd27a)}
+html body.jmrainbow #spm.tmp2:has(.c1 button.cur:nth-child(4)) .band{border-color:#18c4c9!important;background:color-mix(in srgb,#18c4c9 18%,transparent)!important}
+html body.jmrainbow #spm.tmp2 .c1 button:nth-child(5){--rc:#2fd27a;--rc2:color-mix(in oklab,#2fd27a 70%,#9bdc3a)}
+html body.jmrainbow #spm.tmp2:has(.c1 button.cur:nth-child(5)) .band{border-color:#2fd27a!important;background:color-mix(in srgb,#2fd27a 18%,transparent)!important}
+html body.jmrainbow #spm.tmp2 .c1 button:nth-child(6){--rc:#9bdc3a;--rc2:color-mix(in oklab,#9bdc3a 70%,#e8e23a)}
+html body.jmrainbow #spm.tmp2:has(.c1 button.cur:nth-child(6)) .band{border-color:#9bdc3a!important;background:color-mix(in srgb,#9bdc3a 18%,transparent)!important}
+html body.jmrainbow #spm.tmp2 .c1 button:nth-child(7){--rc:#e8e23a;--rc2:color-mix(in oklab,#e8e23a 70%,#ffb21e)}
+html body.jmrainbow #spm.tmp2:has(.c1 button.cur:nth-child(7)) .band{border-color:#e8e23a!important;background:color-mix(in srgb,#e8e23a 18%,transparent)!important}
+html body.jmrainbow #spm.tmp2 .c1 button:nth-child(8){--rc:#ffb21e;--rc2:color-mix(in oklab,#ffb21e 70%,#ff7a2e)}
+html body.jmrainbow #spm.tmp2:has(.c1 button.cur:nth-child(8)) .band{border-color:#ffb21e!important;background:color-mix(in srgb,#ffb21e 18%,transparent)!important}
+html body.jmrainbow #spm.tmp2 .c1 button:nth-child(9){--rc:#ff7a2e;--rc2:color-mix(in oklab,#ff7a2e 70%,#ff4d4d)}
+html body.jmrainbow #spm.tmp2:has(.c1 button.cur:nth-child(9)) .band{border-color:#ff7a2e!important;background:color-mix(in srgb,#ff7a2e 18%,transparent)!important}
+html body.jmrainbow #spm.tmp2 .c1 button:nth-child(10){--rc:#ff4d4d;--rc2:color-mix(in oklab,#ff4d4d 70%,#ff7a2e)}
+html body.jmrainbow #spm.tmp2:has(.c1 button.cur:nth-child(10)) .band{border-color:#ff4d4d!important;background:color-mix(in srgb,#ff4d4d 18%,transparent)!important}
+html body.jmrainbow #spm.tmp2 .c1 button:not(.cur) .tn{color:var(--rc)!important}
+html body.jmrainbow #spm#spm.tmp2 .c1 button.cur{animation:none!important;background-image:linear-gradient(120deg,var(--rc),var(--rc2))!important;background-size:100% 100%!important;color:#121212!important}
+html body.jmrainbow #spm.jmsec{transition:border-color .35s ease;border-color:color-mix(in srgb,var(--lc,#3aa8ff) 60%,#2a2a2a)!important}
+html body.jmrainbow #spm.jmsec button[role=option]{transition:color .3s ease,background-color .3s ease,box-shadow .3s ease}
+html body.jmrainbow #spm.jmsec button[role=option]:not(.cur){color:color-mix(in oklab,var(--oc) 55%,#fff)!important}
+html body.jmrainbow #spm.jmsec button[role=option].jhv:not(.cur){color:var(--oc)!important;background-color:color-mix(in srgb,var(--oc) 16%,transparent)!important;box-shadow:inset 0 0 0 1.5px var(--oc)!important}
+html body.jmrainbow #spm#spm.jmsec button.cur{background-image:linear-gradient(90deg,var(--oc,#3aa8ff),var(--oc2,#a07bff),var(--oc,#3aa8ff),var(--oc2,#a07bff))!important;background-size:300% 100%!important;animation:jmspec 9s ease-in-out infinite alternate!important;color:#121212!important}
+html body main#app #tp#tp#tp #btn,html body main#app #tp#tp#tp #stp{transition:color .25s ease}
+html body main#app #tp#tp#tp #btn.act{color:#3dcf6c!important}
+html body main#app #tp#tp#tp #stp.act{color:#ff4f4f!important}
+/* Compressed: snappier motion — moving parts finish in about a quarter second */
+html{touch-action:manipulation}
+html body #jmstabs#jmstabs#jmstabs::before{transition-duration:.22s!important}
+html body main#app > .c-top .jmvsw .jmvk{transition-duration:.24s!important}
+html body #sett .xmp{transition-duration:.26s!important}
+html body #sett#sett#sett #pm .pms.on,html body #sett#sett#sett #pm .pmrl.jmpopx,html body #sett#sett #rtc .rtb.jmpop,html body #sett .xgk.kpop,html body #sett #xwh .xai.kpop{animation-duration:.24s!important}
+html body main .c-time #kdt .tbpm,html body main .c-time #kdt .tsig,html body main .c-time #kdt .tsec{transition-duration:.3s!important}
+/* Key page: the wheel's fitted size and spacing come from its card, so redrawing the wheel never makes the page jump */
+html body #sett#sett #p3 #kw svg{width:var(--kww,100%)!important;height:var(--kww,auto)!important;margin:var(--kwm,0px) auto!important}
+/* the open lesson's spacing lives inside its content (not padding/border on the box), so its open/close animation ends exactly where the layout settles — no 9px jump */
+html body #infoov.jmlesov .jmgrp.open>.jmgb{padding:0!important;border-top:0!important}
+html body #infoov.jmlesov .jmgrp.open>.jmgb::before{content:'';display:block;height:2px;border-top:1px solid rgba(255,255,255,.06)}
+html body #infoov.jmlesov .jmgrp.open>.jmgb::after{content:'';display:block;height:6px}
