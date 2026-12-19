@@ -1,6 +1,6 @@
 /* Jazz Master offline cache. Everything the app needs is saved on the phone the first time it opens,
    then the app runs from that copy, with or without internet. VERSION changes whenever any file changes. */
-const VERSION='jm-555a4a04a3';
+const VERSION='jm-2f480fbd4b';
 const FILES=['./',
   './css/0-fonts.css',
   './css/1-main.css',
