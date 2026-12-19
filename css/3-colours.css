@@ -1139,3 +1139,6 @@ html body #sett#sett #p3 #kw svg{width:var(--kww,100%)!important;height:var(--kw
 html body #infoov.jmlesov .jmgrp.open>.jmgb{padding:0!important;border-top:0!important}
 html body #infoov.jmlesov .jmgrp.open>.jmgb::before{content:'';display:block;height:2px;border-top:1px solid rgba(255,255,255,.06)}
 html body #infoov.jmlesov .jmgrp.open>.jmgb::after{content:'';display:block;height:6px}
+
+/* installed on the Home Screen the app runs full screen: keep it clear of the status bar and the home bar */
+html body:not(.frame){top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px)}
