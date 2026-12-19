@@ -2,7 +2,7 @@
 <html lang="en" class="boot"><head><meta name="color-scheme" content="dark"><meta name="theme-color" content="#121212"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preload" href="fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/noto-music-music-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/noto-music-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/0-fonts.css">
-<title>Jazz Master</title><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Jazz Master"><link id="jmicon" rel="icon" type="image/png" href="icons/icon-32.png"><link id="jmtouch" rel="apple-touch-icon" href="icons/icon-180.png">
+<title>Jazz Master</title><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Jazz Master"><link id="jmicon" rel="icon" type="image/png" href="icons/icon-32.png?v=3" sizes="32x32"><link id="jmtouch" rel="apple-touch-icon" href="icons/icon-180.png?v=3" sizes="180x180">
 <style>:root{color-scheme:dark}html,body{background:#121212}</style>
 <link rel="stylesheet" href="css/1-main.css" onerror="setTimeout(function(){throw new Error('could not load css/1-main.css, please reload')})">
 <style>
@@ -190,4 +190,4 @@ html body.jmrainbow main#app > .c-kbd .jmkb rect.kwl.on,html body.jmrainbow main
 <script>document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,600))]).then(()=>document.documentElement.classList.remove('boot')):document.documentElement.classList.remove('boot')</script>
 </body></html>
 
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}))</script></body></html>

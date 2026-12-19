@@ -1,7 +1,7 @@
 /* Jazz Master offline cache. Everything the app needs is saved on the phone the first time it opens,
    then the app runs from that copy, with or without internet. VERSION changes whenever any file changes. */
-const VERSION='jm-2f480fbd4b';
-const FILES=['./',
+const VERSION='jm-6596d76b1e';
+const FILES=['./','./apple-touch-icon.png',
   './css/0-fonts.css',
   './css/1-main.css',
   './css/2-screen.css',
@@ -64,6 +64,11 @@ self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.a
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
+  const u=new URL(r.url);
+  /* the page itself: always try the internet first so updates show at once; use the saved copy when offline */
+  if(r.mode==='navigate'||(u.origin===location.origin&&/\/(index\.html)?$/.test(u.pathname))){
+    e.respondWith(fetch(r,{cache:'no-store'}).then(res=>{if(res.ok){const cp=res.clone();caches.open(VERSION).then(c=>c.put('./index.html',cp))}return res}).catch(()=>caches.match('./index.html')));return}
+  /* everything else (sounds, fonts, styles, code): saved copy first, it is instant */
   e.respondWith(caches.match(r,{ignoreSearch:true}).then(hit=>hit||fetch(r).then(res=>{
-    if(res.ok&&new URL(r.url).origin===location.origin){const cp=res.clone();caches.open(VERSION).then(c=>c.put(r,cp))}return res}).catch(()=>r.mode==='navigate'?caches.match('./index.html'):Response.error())))
+    if(res.ok&&u.origin===location.origin){const cp=res.clone();caches.open(VERSION).then(c=>c.put(r,cp))}return res}).catch(()=>Response.error())))
 });
